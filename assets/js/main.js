@@ -71,6 +71,7 @@
     button.addEventListener('click', function () {
       if (video.paused || video.ended) {
         if (video.ended) video.currentTime = 0;
+        video.muted = false;
         var playPromise = video.play();
         if (playPromise && playPromise.catch) playPromise.catch(function () {});
       } else {
@@ -413,6 +414,9 @@
         var playing = voice.classList.contains('is-playing');
         if (!hasAudio()) { setPlaying(!playing); return; }
         if (playing) { audio.pause(); return; }
+        // Keep the voice memo as the active audio session on mobile Safari.
+        if (navigator.audioSession) navigator.audioSession.type = 'playback';
+        document.querySelectorAll('.about-avatar video').forEach(function (clip) { clip.pause(); });
         var started = audio.play();
         if (started && started.catch) started.catch(function () { setPlaying(false); });
       });
@@ -638,6 +642,19 @@
     }
   };
 
+  function voiceMemoPlaying() {
+    var memo = document.querySelector('[data-voice-audio]');
+    return memo && !memo.paused && !memo.ended;
+  }
+
+  var memo = document.querySelector('[data-voice-audio]');
+  if (memo) memo.addEventListener('play', function () {
+    avatarSequenceActive = false;
+    intro.pause();
+    if (introReverse) introReverse.pause();
+    showSmile();
+  });
+
   function showSmile() {
     if (introReverse) introReverse.hidden = true;
     smile.hidden = false;
@@ -645,7 +662,7 @@
   }
 
   function playIntro() {
-    if (reducedMotion) return;
+    if (reducedMotion || voiceMemoPlaying()) return;
     if (introReverse) introReverse.hidden = true;
     smile.hidden = true;
     intro.hidden = false;
@@ -674,7 +691,7 @@
   }
 
   function startAvatarHoverLoop() {
-    if (reducedMotion || avatarSequenceActive || !introReverse) return;
+    if (reducedMotion || voiceMemoPlaying() || avatarSequenceActive || !introReverse) return;
     avatarSequenceActive = true;
     intro.pause();
     introReverse.hidden = false;

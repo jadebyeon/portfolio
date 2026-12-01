@@ -7987,3 +7987,6 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
   object-position: center top;
   border-radius: 0;
 }
+
+/* Make the sound-enabled OCT demo's initial play action discoverable. */
+.hero-media--oct .oct-hero-playback:not(.is-playing) { opacity: 1; pointer-events: auto; }
