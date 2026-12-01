@@ -1,3 +1,5 @@
+// Keep the specimen's proportions when its containing case study gets wider.
+function fitSystem(){document.body.style.zoom=innerWidth>878.4?String(innerWidth/878.4):''}fitSystem();window.addEventListener('resize',fitSystem);
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches,visible=true,tick=0,manualUntil=0;
 const pause=q('#motion');
@@ -5,10 +7,12 @@ function syncPause(){document.body.classList.toggle('paused',paused);pause.first
 pause.onclick=()=>{paused=!paused;syncPause()};reduced.addEventListener('change',e=>{paused=e.matches;syncPause()});syncPause();
 let navIndex=0,navAnimation=null;
 function nav(n){
- const pill=q('.nav-pill'),w=pill.offsetWidth;
+ const pill=q('.nav-pill'),zoom=Number(getComputedStyle(document.body).zoom)||1;
+ const buttons=all('nav button'),target=buttons[n].getBoundingClientRect(),first=buttons[0].getBoundingClientRect();
+ const w=target.width/zoom;
  const current=pill.getBoundingClientRect(),container=pill.parentElement.getBoundingClientRect();
- const from={left:current.left-container.left-7,width:current.width};
- const to={left:n*w,width:w};
+ const from={left:(current.left-container.left)/zoom-7,width:current.width/zoom};
+ const to={left:(target.left-first.left)/zoom,width:w};
  navAnimation?.cancel();pill.style.transform=`translateX(${to.left}px)`;
  if(!reduced.matches&&n!==navIndex){
   const left=Math.min(from.left,to.left),right=Math.max(from.left+from.width,to.left+to.width);

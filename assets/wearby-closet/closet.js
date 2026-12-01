@@ -25,7 +25,7 @@ function renderConfetti(){
  const time=elapsed-4650;confettiLayer.hidden=time<0||time>5200||reduce.matches;
  confettiAnimations.forEach(a=>a.currentTime=Math.max(0,time));
 }
-function fitTile(){document.documentElement.style.setProperty('--tile-scale',Math.min(1,(innerWidth-32)/360,(innerHeight-32)/420))}fitTile();window.addEventListener('resize',fitTile);
+function fitTile(){document.documentElement.style.setProperty('--tile-scale',Math.min((innerWidth-32)/360,(innerHeight-32)/420))}fitTile();window.addEventListener('resize',fitTile);
 const outfits=[{name:'01 / Everyday',top:['tee-black',{left:5.5,top:31.1,width:89}],bottom:['jeans-blue',{left:26.4,top:54.7,width:48}],shoes:['sneakers-white',{left:20.5,bottom:.4,width:59}],face:['glasses-sunblack',{left:5,top:17.4,width:90}]},{name:'02 / Off duty',top:['hoodie-gray',{left:1.3,top:30.2,width:97.4}],bottom:['skirt-black',{left:26.4,top:54.7,width:48}],shoes:['boots-black',{left:18.5,bottom:0,width:63}],face:['glasses-sunwhite',{left:5,top:17.4,width:90}]}];
 const slots=['bottom','top','shoes','face'],reduce=matchMedia('(prefers-reduced-motion: reduce)'),pause=document.querySelector('#pause');let paused=reduce.matches,visible=true,elapsed=0,last=0,look=0,animations=[],ready=false,version=0;
 function label(){pause.firstElementChild.textContent=paused?'▷':'Ⅱ';pause.setAttribute('aria-label',paused?'Play animation':'Pause animation');pause.setAttribute('aria-pressed',String(paused))}label();pause.onclick=()=>{paused=!paused;label()};

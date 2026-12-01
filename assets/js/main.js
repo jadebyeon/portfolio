@@ -308,7 +308,7 @@
 
 /*==================== ABOUT: MESSAGES + VOICE MEMO ====================
   The About page's hint is a short conversation to the right of the Memoji,
-  played once like the homepage: typing dots, "Click and Drag the Stickers!"
+  played once like the homepage: typing dots, "Click on the Stickers!"
   pops in, typing again, then a voice memo pops in as the first slides up
   (FLIP), and "Delivered Quietly" follows. The voice memo's button plays or
   pauses its <audio> (when it has a source); while playing, the waveform
@@ -917,6 +917,8 @@
     }
 
     stickers.forEach(function (button) {
+      // Keep the responsive preset positioning, but temporarily disable dragging.
+      if (surface.dataset.stickerDrag === 'disabled') return;
       button.addEventListener('pointerdown', function (event) {
         if (isOpen || (event.pointerType === 'mouse' && event.button !== 0)) return;
         var rect = button.getBoundingClientRect();

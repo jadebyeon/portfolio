@@ -49,6 +49,17 @@ Jade Byeon's personal design portfolio — a static, vanilla HTML/CSS/JS site de
 | Marketing | Four projects, four different problems — a robot that has to earn a scared kid's trust, a resource hub that has to be findable at 2am, an app built around a feeling instead of a task, and a shelf of smaller experiments. |
 | Technical | Static markup in `index.html:80-176`, one `<article class="portfolio__content">` per tile. Video plays on scroll into view (`main.js:1`) rather than eagerly, `preload="metadata"` keeps initial load light. A fifth tile (HANOK) exists in the markup but is HTML-commented-out — see Needs Review. |
 
+### Wide-screen Layout
+
+| Field | Value |
+|-------|-------|
+| Scale | minor |
+| Status | shipped |
+| One-liner | The portfolio expands proportionally above laptop widths instead of leaving increasingly large side gutters. |
+| Short | Above 1440 CSS pixels, header and work-grid gutters remain proportional to the viewport, case-study content keeps its relative width, and the homepage hero grows with its media rather than clipping it. Phone and tablet layouts retain their existing breakpoints. |
+| Marketing | The same composition, from a laptop to a large or ultrawide monitor. |
+| Technical | Shared wide-screen rules in `assets/css/styles.css` use a 93.333333vw outer canvas and 65vw case-study content. Long homepage titles/descriptions wrap. Wearby embedded specimens scale within their frames; nested component positions are computed from their rendered geometry. |
+
 ## Case Studies
 
 > **Area summary:** The four flagship projects a recruiter or designer would actually cite as evidence of Jade's design judgment. Each is a full narrative page with its own in-page section navigation (see Site Chrome).
@@ -158,7 +169,7 @@ Jade Byeon's personal design portfolio — a static, vanilla HTML/CSS/JS site de
 | One-liner | Bio, current interests, and skill tags — the "who is this person" page. |
 | Short | Standalone bio page: dual Art & Design + Statistics background, cross-cultural upbringing (Korea, China, Singapore, US), a skills tag row (Figma, Design Systems, User Research, WCAG Accessibility, HTML/CSS/JS, R & Python), and two short "currently exploring" / "when I'm not designing" callouts. |
 | Marketing | Design and statistics aren't usually paired — that pairing is the actual point of this page, not a footnote. |
-| Technical | `about.html`, uses the shared `.content-container`/`.about-hero__grid` layout. No unique JS beyond the shared header/footer/reveal scripts. |
+| Technical | `about.html`, uses the shared `.content-container`/`.about-hero__grid` layout. The Memoji, voice memo, and click-to-open sticker details run in `assets/js/main.js`. Sticker placement still adapts to screen size; dragging is temporarily disabled with `data-sticker-drag="disabled"` while click and keyboard details remain available. |
 
 ### Resume Access
 

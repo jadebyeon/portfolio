@@ -7937,3 +7937,53 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
     font-weight:600;
   }
 }
+
+/* Wide screens retain the laptop's relative gutters instead of hitting a
+   fixed-width canvas. Smaller breakpoints keep their existing layouts. */
+@media (min-width:1441px) {
+  :root {
+    --wide-unit:calc(100vw / 1440);
+    --container-max:93.333333vw;
+    --page-gutter:2vw;
+    --grid-gap:1.2vw;
+  }
+  .section-nav-layout { --sn-content-w:min(65vw,calc(100vw - 2 * (var(--sn-rail-w) + var(--sn-gap)))); }
+  .home-page .home.section.hero-chat { height:auto;min-height:620px; }
+  .home-page .hero-chat__inner { column-gap:3.333333vw; }
+  .home-page .hero-chat__avatar { width:calc(122.4 * var(--wide-unit))!important; }
+  .home-page .hero-chat__stage {
+    width:min(100%,calc(650 * var(--wide-unit)));
+    max-width:none;
+    --chat-size:clamp(.945rem,1.05vw,1.25rem);
+  }
+  .home-page .chat-bubble--media { max-width:calc(500 * var(--wide-unit)); }
+  .home-page .portfolio .container { column-gap:3.333333vw;row-gap:4.444444vw; }
+  /* Allow long project titles/descriptions to wrap instead of colliding. */
+  .home-page .portfolio__title,
+  .home-page .portfolio__description { max-width:100%;white-space:normal; }
+  .home-page .portfolio__data { min-width:0; }
+  .about-page .about-avatar-row { min-width:0; }
+  .project-pager__inner { max-width:var(--content-max); }
+}
+
+@media (min-width:1441px) {
+  .project-page--ootd .wearby-system-embed{height:auto;aspect-ratio:878.4 / 391;}
+}
+
+/* Long HBOM tab labels stay inside the phone's viewport and remain swipeable. */
+@media(max-width:760px){
+ .project-page--hbom .hbom-tabs__bar{overflow-x:auto;scrollbar-width:thin;}
+ .project-page--hbom .hbom-tabs__tab{flex:none;}
+}
+
+/* Sticker placement stays responsive; interaction is click-to-open only. */
+.about-hero[data-sticker-drag="disabled"] .about-sticker.is-draggable{cursor:pointer;touch-action:pan-y;}
+.about-hero[data-sticker-drag="disabled"] [data-sticker-decorative].is-draggable{cursor:default;touch-action:pan-y;}
+
+/* Keep the homepage research clip tightly framed within its message bubble. */
+.home-page .chat-bubble__video {
+  transform: scale(1.05);
+  transform-origin: center top;
+  object-position: center top;
+  border-radius: 0;
+}

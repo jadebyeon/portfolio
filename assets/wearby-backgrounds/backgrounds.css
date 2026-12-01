@@ -10,4 +10,4 @@ main{height:calc(100% - 32px);min-height:0}
 
 /* Keep the entire moving fan inside the tile, including outgoing cards. */
 main{height:100%;overflow:visible}
-.deck{width:min(36vw,180px,33svh)}
+.deck{width:min(36vw,33svh)}

@@ -162,3 +162,5 @@ body{display:flex;flex-direction:column;padding:20px 20px 16px}
 .target-visual{height:70.5px}
 .touch-target{height:47px;min-height:47px;padding:3px 0 0}
 .touch-target::before{left:8px;top:4.5px;width:28px;height:24px;background:#fff}
+
+@media(min-width:879px){.letter{font-size:114.192px}}
