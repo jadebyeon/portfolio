@@ -854,8 +854,22 @@
       var heroCenter = surfaceRect.left + surfaceRect.width / 2;
       var shift = (heroCenter - (stage.left + stage.width / 2)) / stage.width;
       var dx = preset.dx + (shift - 0.221);
+      var x = stage.left + stage.width / 2 - surfaceRect.left + dx * stage.width;
+      // Translate the education pair together, aligning Michigan's rotated
+      // outer edge with the header favicon without changing their spacing.
+      if (name === 'uofm' || name === 'duke') {
+        var michigan = surface.querySelector('[data-sticker="uofm"]');
+        var favicon = document.querySelector('.brand img');
+        if (michigan && favicon) {
+          var angle = parseFloat(getComputedStyle(michigan).getPropertyValue('--sticker-rotate')) * Math.PI / 180 || 0;
+          var w = michigan.offsetWidth, mh = michigan.offsetHeight;
+          var rotatedWidth = Math.abs(w * Math.cos(angle)) + Math.abs(mh * Math.sin(angle));
+          var originalLeft = stage.left + stage.width / 2 + (desktopInitialPositions.uofm.dx + shift - 0.221) * stage.width + (w - rotatedWidth) / 2;
+          x += favicon.getBoundingClientRect().left - originalLeft;
+        }
+      }
       return {
-        x: stage.left + stage.width / 2 - surfaceRect.left + dx * stage.width,
+        x: x,
         y: stretchedTop(stage, surfaceRect, rel, h, verticalStretch(surfaceRect, stage))
       };
     }

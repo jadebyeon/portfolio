@@ -2705,7 +2705,7 @@ main.project{ padding-bottom: clamp(80px, 10vh, 160px); }
   .about-hero .about-sticker--film { --sticker-size: calc(var(--about-u) * 0.2841); }
   .about-hero .about-sticker--pokemon { --sticker-size: calc(var(--about-u) * 0.2068); }
   .about-hero .about-sticker--birthday { --sticker-size: calc(var(--about-u) * 0.2841); }
-  .about-hero .about-sticker--uofm-jade { --sticker-size: calc(var(--about-u) * 0.25); }
+  .about-hero .about-sticker--uofm-jade { --sticker-size: calc(var(--about-u) * 0.30); }
   .about-hero .about-hint { --hint-w: calc(var(--about-u) * 0.4318); }
 }
 @media (min-width: 769px) {
@@ -7570,7 +7570,7 @@ html:not(.chat-js) .about-chat [data-chat-typing] { display: none; }
   .about-hero .about-sticker--film { --sticker-size: calc(var(--about-m) * 0.27); }
   .about-hero .about-sticker--pokemon { --sticker-size: calc(var(--about-m) * 0.22); }
   .about-hero .about-sticker--birthday { --sticker-size: calc(var(--about-m) * 0.25); }
-  .about-hero .about-sticker--uofm-jade { --sticker-size: calc(var(--about-m) * 0.26); }
+  .about-hero .about-sticker--uofm-jade { --sticker-size: calc(var(--about-m) * 0.312); }
 }
 
 /* Footer Email: a hint to the left of the button on hover or focus, drawn as a
@@ -7990,3 +7990,30 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
 
 /* Make the sound-enabled OCT demo's initial play action discoverable. */
 .hero-media--oct .oct-hero-playback:not(.is-playing) { opacity: 1; pointer-events: auto; }
+
+@media (min-width: 769px) {
+  .about-hero.section {
+    align-items: flex-start;
+    padding-top: calc(clamp(1rem, 3vh, 2rem) + clamp(1rem, 2.6vh, 1.75rem));
+  }
+}
+
+/* Align the visible Lora letter tops with the homepage message text. */
+@media (min-width: 769px) {
+  .about-hero.section {
+    padding-top: calc(clamp(1rem, 3vh, 2rem) + clamp(1rem, 2.6vh, 1.75rem) - 12px);
+  }
+}
+
+/* Keep case-study visuals connected to their overview and metadata. */
+.project-page .project-hero.section { padding-bottom: clamp(24px, 3vw, 40px); }
+.hero-media--oct { padding-bottom: 0; }
+@media (min-width: 681px) {
+  .hero-media--oct .oct-hero-composition { aspect-ratio: 4096 / 2065.84; }
+  .hero-media--oct .oct-hero-robot { top: 28.5%; }
+}
+
+/* Shared title → visual rhythm across case studies, including device heroes. */
+.project-page .project-hero .hero-media {
+  margin-top: clamp(24px, 2.8vw, 40px);
+}
