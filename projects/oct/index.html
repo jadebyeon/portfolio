@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261207-oct-story"/>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261207-shared-slider"/>
   <link rel="icon" type="image/png" href="../../assets/img/favicon.png?v=2" />
   <title>Pediatric Eye Exam Robot: Jade Byeon</title>
   <meta name="description" content="Character design system and caregiver research for a pediatric OCT eye-exam robot at Kellogg Eye Center. Bradley-Terry preference modeling, storyboarding, and pre-exposure media by Jade Byeon." />
@@ -171,10 +171,10 @@
       height: 3rem;
       place-items: center;
       transform: translate(-50%, -50%);
-      border-radius: .75rem;
-      background: #fff;
-      color: var(--title-color);
-      box-shadow: 0 .5rem 1.25rem rgba(36,35,41,.16);
+      border-radius: 999px;
+      background: #2457c5;
+      color: #fff;
+      box-shadow: 0 .35rem 1rem rgba(36,87,197,.24);
       pointer-events: none;
     }
     .project-page--oct .oct-before-after__handle::before { content: "↔"; font-size: 1.5rem; line-height: 1; }
@@ -282,10 +282,6 @@
         gap: 1.5rem;
         padding-top: 1.75rem;
         padding-bottom: var(--oct-divider-space);
-      }
-      .project-page--oct .ps-block + .ps-block {
-        border-top: 1px solid var(--oct-rule);
-        padding-top: var(--oct-divider-space);
       }
       .project-page--oct .project-meta { gap: 1.5rem; }
       .project-page--oct .oct-character-directions-grid { grid-template-columns: 1fr; }
@@ -445,7 +441,7 @@
 
     .project-page--oct .oct-age-panel { grid-template-columns: minmax(0, 1fr); }
     .project-page--oct .oct-age-tabs { margin-bottom: 1.5rem; }
-    .project-page--oct .oct-age-panel .two-up-figure { margin: 0; min-width: 0; }
+    .project-page--oct .oct-age-panel .two-up-figure { width: 100%; max-width: none; margin: 0; min-width: 0; }
   </style>
 </head>
 <body class="project-page project-page--oct">
@@ -763,7 +759,7 @@
           </section>
           <p>Caregivers also pointed to specific features, music, verbal communication, animal noises, and soft textures, as what made a character feel effective.</p>
           <figure class="single-tile-figure">
-            <div class="single-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="character-comparison" src="../../assets/img/oct-character%20comparison.png" alt="Comparison of the four pediatric OCT character directions" role="button" tabindex="0" aria-label="Open comparison of the four pediatric OCT character directions enlarged"></div>
+            <div class="single-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="character-comparison" src="../../assets/img/oct-character-comparison-3200.webp" srcset="../../assets/img/oct-character-comparison-1600.webp 1600w, ../../assets/img/oct-character-comparison-3200.webp 3200w, ../../assets/img/oct-character-comparison-4800.webp 4800w" sizes="(min-width: 1441px) 65vw, (min-width: 1025px) 61vw, 96vw" width="23704" height="6556" decoding="async" alt="Comparison of the four pediatric OCT character directions" role="button" tabindex="0" aria-label="Open comparison of the four pediatric OCT character directions enlarged"></div>
           </figure>
         </div>
       </div>
@@ -951,7 +947,7 @@
 </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-  <script src="../../assets/js/main.js?v=20261130-audio"></script>
+  <script src="../../assets/js/main.js?v=20261207-shared-slider"></script>
   <script src="../../assets/js/reveal.js"></script>
 </body>
 </html>

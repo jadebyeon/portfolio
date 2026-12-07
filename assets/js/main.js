@@ -540,12 +540,26 @@
 /*==================== OCT + HBOM BEFORE/AFTER SLIDER ====================*/
 (function () {
   function init() {
-    document.querySelectorAll('[data-oct-before-after], [data-hbom-before-after]').forEach(function (comparison) {
+    document.querySelectorAll('[data-oct-before-after], [data-hbom-before-after]').forEach(function (comparison, index) {
       var range = comparison.querySelector('.oct-before-after__range, .hbom-before-after__range');
       if (!range) return;
       range.addEventListener('input', function () {
         comparison.style.setProperty('--position', range.value + '%');
       });
+      var tip = document.createElement('span');
+      tip.className = 'footer__tip comparison-tip';
+      tip.id = 'comparisonTip-' + index;
+      tip.setAttribute('role', 'tooltip');
+      tip.textContent = 'Drag to see before and after!';
+      comparison.appendChild(tip);
+      range.setAttribute('aria-describedby', tip.id);
+      function dismissHint() {
+        comparison.classList.add('has-interacted');
+        range.removeAttribute('aria-describedby');
+        tip.hidden = true;
+      }
+      range.addEventListener('input', dismissHint);
+      range.addEventListener('pointerdown', dismissHint);
     });
   }
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261207-no-mobile-divider"/>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261207-compare-tooltip-tail"/>
   <link rel="icon" type="image/png" href="../../assets/img/favicon.png?v=2" />
   <title>Nutrition Benefits Resource Hub: Jade Byeon</title>
   <meta name="description" content="Information architecture and web experience design for a filterable nutrition benefits resource hub for HBOM at the University of Michigan, by Jade Byeon." />
@@ -126,7 +126,6 @@
     .project-page--hbom .hbom-redesign-figure .mac-mockup { width: 100%; margin: 0 auto; }
     .project-page--hbom .hbom-redesign-figure--slider { width: 80%; margin: var(--hbom-media-space) auto clamp(2.5rem, 5vw, 3.5rem); }
     .project-page--hbom .hbom-redesign-tabs .hbom-tabs__panel.is-active { display: block; }
-    .project-page--hbom .hbom-redesign-tabs .hbom-tabs__panel { margin-top: var(--hbom-media-space); }
     @media (max-width: 680px) { .project-page--hbom .hbom-redesign-figure .mac-mockup, .project-page--hbom .hbom-redesign-figure--slider { width: 100%; } }
     .project-page--hbom .hbom-redesign-figure .figure-caption { margin-bottom: 0; }
     .project-page--hbom .hbom-redesign-figure .figure-caption strong { color: var(--hbom-ink); font-weight: 600; }
@@ -135,7 +134,7 @@
     .project-page--hbom .hbom-before-after__after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--position)); }
     .project-page--hbom .hbom-before-after__line { position: absolute; z-index: 2; top: 0; bottom: 0; left: var(--position); width: 2px; transform: translateX(-50%); background: #fff; pointer-events: none; }
     .project-page--hbom .hbom-before-after__range { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
-    .project-page--hbom .hbom-before-after__handle { position: absolute; z-index: 3; top: 50%; left: var(--position); display: grid; width: 3rem; height: 3rem; place-items: center; transform: translate(-50%, -50%); border-radius: .75rem; background: #fff; color: var(--title-color); box-shadow: 0 .5rem 1.25rem rgba(36,35,41,.16); pointer-events: none; }
+    .project-page--hbom .hbom-before-after__handle { position: absolute; z-index: 3; top: 50%; left: var(--position); display: grid; width: 3rem; height: 3rem; place-items: center; transform: translate(-50%, -50%); border-radius: 999px; background: #2457c5; color: #fff; box-shadow: 0 .35rem 1rem rgba(36,87,197,.24); pointer-events: none; }
     .project-page--hbom .hbom-before-after__handle::before { content: "↔"; font-size: 1.5rem; line-height: 1; }
     .project-page--hbom .hbom-before-after__label { position: absolute; z-index: 3; top: 1rem; padding: .35rem .7rem; border-radius: .4rem; background: rgba(255,255,255,.94); color: var(--title-color); font-size: .8rem; font-weight: 700; line-height: 1.2; pointer-events: none; }
     .project-page--hbom .hbom-before-after__label--before { left: 1rem; }
@@ -346,7 +345,7 @@
     <section class="project-section project-section--context section-nav-target" id="problem">
       <div class="content-container">
         <p class="project-section__eyebrow">Research</p>
-        <h2 class="section-icon-title project-section__title">Identifying Problem</h2>
+        <h2 class="section-icon-title project-section__title">Identifying the Problem</h2>
         <div class="project-section__body">
           <p>The NVP site explained ILOS coverage, benefit types, and the evidence behind the program. But after checking coverage, visitors had no clear place to find resources they could use or share.</p>
           <figure class="single-tile-figure">
@@ -386,7 +385,7 @@
     <section class="project-section project-section--context section-nav-target hbom-ideation" id="design">
       <div class="content-container">
         <p class="project-section__eyebrow">Ideation</p>
-        <h2 class="section-icon-title project-section__title">Design decisions</h2>
+        <h2 class="section-icon-title project-section__title">Design Decisions</h2>
         <div class="project-section__body">
           <div class="hbom-tabs hbom-decision-tabs" id="hbomDecisionTabs">
             <div class="hbom-tabs__bar" role="tablist" aria-label="Design decisions">
@@ -447,7 +446,7 @@
     <section class="project-section project-section--context final-outcome section-nav-target hbom-final-solution" id="outcome">
       <div class="content-container">
         <p class="project-section__eyebrow">Outcome</p>
-        <h2 class="section-icon-title project-section__title">Webflow build</h2>
+        <h2 class="section-icon-title project-section__title">What Shipped</h2>
         <div class="project-section__body">
           <p>Walkthrough from filtering to opening a resource.</p>
           <div class="mac-mockup">
@@ -488,6 +487,7 @@
             <div class="hbom-tabs__panels">
               <div class="hbom-tabs__panel is-active" id="hbomRedesignPanel-library" role="tabpanel" aria-labelledby="hbomRedesignTab-library" tabindex="0">
                 <div class="hbom-tabs__copy">
+                  <p>To help each audience find resources faster, I made <span class="text-mint" style="color: #2457c5; font-weight: 400;">user type the first choice</span> and cleaned up the list.</p>
                   <figure class="hbom-redesign-figure">
                     <div class="mac-mockup">
                       <video class="mac-screen" autoplay muted loop playsinline preload="metadata" aria-label="Redesigned resource library: filtering by user type"
@@ -501,6 +501,7 @@
 
               <div class="hbom-tabs__panel" id="hbomRedesignPanel-detail" role="tabpanel" aria-labelledby="hbomRedesignTab-detail" tabindex="0">
                 <div class="hbom-tabs__copy">
+                  <p>To build trust, I added a <span class="text-mint" style="color: #2457c5; font-weight: 400;">source pop-up</span> and an <span class="text-mint" style="color: #2457c5; font-weight: 400;">estimated read time</span> so users know what to expect.</p>
                   <figure class="hbom-redesign-figure">
                     <div class="mac-mockup">
                       <video class="mac-screen" muted loop playsinline preload="metadata" aria-label="Redesigned resource detail page"
@@ -514,6 +515,7 @@
 
               <div class="hbom-tabs__panel" id="hbomRedesignPanel-form" role="tabpanel" aria-labelledby="hbomRedesignTab-form" tabindex="0">
                 <div class="hbom-tabs__copy">
+                  <p>To make contributing easy, I simplified the form and added a <span class="text-mint" style="color: #2457c5; font-weight: 400;">Request, Suggest, or Other</span> choice.</p>
                   <figure class="hbom-redesign-figure">
                     <div class="mac-mockup">
                       <video class="mac-screen" muted loop playsinline preload="metadata" aria-label="Redesigned request form: scrolling through the full form"
@@ -620,7 +622,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/main.js?v=20261207-compare-tooltip-tail"></script>
   <script src="../../assets/js/reveal.js"></script>
 </body>
 </html>

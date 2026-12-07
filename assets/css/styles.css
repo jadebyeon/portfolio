@@ -8022,3 +8022,21 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
   from { opacity: 0; transform: translateY(48px) scale(.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* Reuse the footer's message-bubble hint until the comparison is used. */
+:is(.hbom-before-after, .oct-before-after) > .comparison-tip.footer__tip {
+  left: 50%; right: auto; bottom: calc(50% + 2.5rem);
+  width: max-content; max-width: calc(100% - 24px);
+  white-space: normal; text-align: center;
+  transform: translateX(-50%) translateY(5px) scale(.96);
+  transform-origin: center bottom;
+}
+:is(.hbom-before-after, .oct-before-after) > .comparison-tip.footer__tip::after {
+  left: calc(50% - 6px); right: auto; bottom: -5px;
+  width: 12px; height: 12px; border-radius: 0 0 3px 0;
+  -webkit-mask: none; mask: none; transform: rotate(45deg);
+}
+@media (hover: hover) {
+  :is(.hbom-before-after, .oct-before-after):not(.has-interacted):hover > .comparison-tip.footer__tip { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+:is(.hbom-before-after, .oct-before-after):not(.has-interacted):focus-within > .comparison-tip.footer__tip { opacity: 1; transform: translateX(-50%) scale(1); }
