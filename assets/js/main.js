@@ -3484,3 +3484,39 @@ var PERSONA_COPY = {
     init();
   }
 })();
+
+/* Desktop projects enter after the conversation, or immediately on scroll intent. */
+(function () {
+  var portfolio = document.querySelector('.home-page #portfolio');
+  var chat = document.querySelector('[data-hero-chat]');
+  var desktop = window.matchMedia('(min-width: 901px)');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!portfolio || !chat || !desktop.matches || reduced.matches || window.scrollY > 12) return;
+  if (chat.dataset.chatDone === 'true') return;
+  portfolio.classList.add('portfolio--waiting');
+  portfolio.inert = true;
+  var initialY = window.scrollY;
+  var observer = new MutationObserver(function () {
+    if (chat.dataset.chatDone === 'true') revealProjects();
+  });
+  function revealProjects() {
+    if (!portfolio.classList.contains('portfolio--waiting')) return;
+    portfolio.classList.remove('portfolio--waiting');
+    portfolio.classList.add('portfolio--arriving');
+    portfolio.inert = false;
+    observer.disconnect();
+    window.removeEventListener('scroll', onScroll);
+    desktop.removeEventListener('change', revealProjects);
+    reduced.removeEventListener('change', revealProjects);
+    portfolio.addEventListener('animationend', function (event) {
+      if (event.target === portfolio) portfolio.classList.remove('portfolio--arriving');
+    });
+  }
+  function onScroll() {
+    if (window.scrollY > initialY + 12) revealProjects();
+  }
+  observer.observe(chat, { attributes: true, attributeFilter: ['data-chat-done'] });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  desktop.addEventListener('change', revealProjects);
+  reduced.addEventListener('change', revealProjects);
+})();
