@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261202-hero-rhythm"/>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261207-oct-story"/>
   <link rel="icon" type="image/png" href="../../assets/img/favicon.png?v=2" />
   <title>Pediatric Eye Exam Robot: Jade Byeon</title>
   <meta name="description" content="Character design system and caregiver research for a pediatric OCT eye-exam robot at Kellogg Eye Center. Bradley-Terry preference modeling, storyboarding, and pre-exposure media by Jade Byeon." />
@@ -442,6 +442,10 @@
         gap: 2rem;
       }
     }
+
+    .project-page--oct .oct-age-panel { grid-template-columns: minmax(0, 1fr); }
+    .project-page--oct .oct-age-tabs { margin-bottom: 1.5rem; }
+    .project-page--oct .oct-age-panel .two-up-figure { margin: 0; min-width: 0; }
   </style>
 </head>
 <body class="project-page project-page--oct">
@@ -465,7 +469,7 @@
           <span>Back</span>
         </a>
         <ul class="section-nav__list">
-          <li class="section-nav__item"><a class="section-nav__link" href="#background">Overview</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#overview">Overview</a></li>
           <li class="section-nav__item"><a class="section-nav__link" href="#research">Research</a></li>
           <li class="section-nav__item"><a class="section-nav__link" href="#design">Ideation</a></li>
           <li class="section-nav__item"><a class="section-nav__link" href="#finalSolution">Outcome</a></li>
@@ -475,7 +479,7 @@
       <div class="section-nav-content">
 
     <!-- ① HERO -->
-    <section class="project-hero section">
+    <section class="project-hero section section-nav-target" id="overview">
       <div class="content-container">
         <div class="project-hero-copy">
           <h1 class="hero-title">Pediatric Eye Exam Robot</h1>
@@ -548,8 +552,29 @@
       </div>
     </section>
 
+    <!-- OVERVIEW: CONTRIBUTION -->
+    <section class="project-section project-section--context section-nav-target" id="contribution" data-nav-group="overview"><div class="content-container">
+      <p class="project-section__eyebrow">Overview</p>
+      <h2 class="section-icon-title project-section__title">What did I do?</h2>
+      <div class="project-section__body">
+        <p>As one of three product designers, I helped build and test Sam, a character-led system that keeps children calm and cooperative through a scan that restarts if they so much as move. I led the quantitative analysis across a 30-caregiver evaluation that prioritized it as the strongest direction.</p>
+        <ul><li><strong>70%</strong> preferred character-guided interaction over the traditional exam</li><li><strong>2</strong> ARVO/IOVS research abstracts co-authored</li></ul>
+        <figure class="oct-mockup-full">
+              <div class="oct-before-after" data-oct-before-after>
+                <img class="oct-before-after__image" src="../../assets/img/oct_mockup2_before.png" alt="Before: Sam's hat and camera housing without the ranger costume">
+                <div class="oct-before-after__after"><img class="oct-before-after__image" src="../../assets/img/oct_mockup2_after.png" alt=""></div>
+                <span class="oct-before-after__line" aria-hidden="true"></span>
+                <input class="oct-before-after__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after mockup images">
+                <span class="oct-before-after__handle" aria-hidden="true"></span>
+                <span class="oct-before-after__label oct-before-after__label--before" aria-hidden="true">Before</span>
+                <span class="oct-before-after__label oct-before-after__label--after" aria-hidden="true">After</span>
+              </div>
+              <figcaption class="figure-caption">Drag to see the before and after!</figcaption>
+            </figure>
+      </div></div></section>
+
     <!-- BACKGROUND -->
-    <section class="project-section project-section--context section-nav-target" id="background">
+    <section class="project-section project-section--context section-nav-target" id="background" data-nav-group="overview">
       <div class="content-container">
         <p class="project-section__eyebrow">Background</p>
     <h2 class="section-icon-title project-section__title">Optical Coherence Tomography</h2>
@@ -649,49 +674,23 @@
       </div>
     </section>
 
-    <!-- PERSONAS -->
-    <section class="project-section project-section--context section-nav-target" id="design">
-      <div class="content-container">
-        <p class="project-section__eyebrow">Ideation</p>
-        <h2 class="section-icon-title project-section__title">Personas</h2>
-        <div class="project-section__body">
-          <p>Children do not experience the OCT visit in the same way. Differences in age, attention span, temperament, and familiarity with medical equipment can change what helps a child cooperate.</p>
-          <p>We synthesized two representative profiles from the literature, clinical walkthrough, and team discussion. They were not individual patient profiles. We used them to test whether a character or interaction idea could support different needs within the same procedure.</p>
-          <figure class="two-up-figure">
-            <div class="two-up-grid">
-              <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="personas" src="../../assets/img/oct_persona_age6.svg" alt="Persona: Age 6, Scared" role="button" tabindex="0" aria-label="Open Persona: Age 6, Scared enlarged"></figure>
-              <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="personas" src="../../assets/img/oct_persona_age10.svg" alt="Persona: Age 10, Bored" role="button" tabindex="0" aria-label="Open Persona: Age 10, Bored enlarged"></figure>
-            </div>
-            <figcaption class="figure-caption">Representative personas from the research phase.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- USER JOURNEYS -->
-    <section class="project-section project-section--context">
-      <div class="content-container">
-        <p class="project-section__eyebrow">Ideation</p>
-        <h2 class="section-icon-title project-section__title">Journey Maps</h2>
-        <div class="project-section__body">
-          <p>The personas described different needs. We mapped their journeys to locate where those needs appeared across the visit, from waiting to scan completion. Rather than measuring emotional change, the maps were hypothesis-driven tools for identifying opportunities for pre-exposure, reassurance, and engagement.</p>
-          <p>The younger profile needed support before and during the first close interaction. The older profile needed a reason to remain engaged during the scan itself. This suggested a broader character system could eventually support different interaction styles, beginning with Sam as the first direction to develop.</p>
-          <figure class="two-up-figure journey-maps-figure">
-            <div class="two-up-grid">
-              <div class="journey-map-col">
-                <p class="journey-map-label">Age 6, comfort first</p>
-                <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="journey-maps" src="../../assets/img/oct_jm_age6.svg" alt="Journey Map: Age 6" role="button" tabindex="0" aria-label="Open Journey Map: Age 6 enlarged"></figure>
-              </div>
-              <div class="journey-map-col">
-                <p class="journey-map-label">Age 10, mission first</p>
-                <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="journey-maps" src="../../assets/img/oct_jm_age10.svg" alt="Journey Map: Age 10" role="button" tabindex="0" aria-label="Open Journey Map: Age 10 enlarged"></figure>
-              </div>
-            </div>
-            <figcaption class="figure-caption">Journey maps for two representative child profiles.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+    <!-- DIVERGING USER NEEDS -->
+    <section class="project-section project-section--context section-nav-target" id="design"><div class="content-container">
+      <p class="project-section__eyebrow">Ideation</p>
+      <h2 class="section-icon-title project-section__title">Diverging User Needs</h2>
+      <div class="project-section__body">
+        <p>One persona couldn't cover this project. A 6-year-old who's never seen a machine like this and a 10-year-old who's bored five minutes in need almost opposite things from the same exam. We split our research into two tracks, one per age group, each pairing a <span class="text-mint" style="color: #2457c5; font-weight: 400;">persona</span> with a <span class="text-mint" style="color: #2457c5; font-weight: 400;">journey map</span> of their visit.</p>
+        <div class="hbom-tabs oct-age-tabs"><div class="hbom-tabs__bar" role="tablist" aria-label="Age-specific user needs">
+        <button class="hbom-tabs__tab" role="tab" id="oct-age-tab-6" aria-controls="oct-age-6" aria-selected="true">Age 6</button>
+        <button class="hbom-tabs__tab" role="tab" id="oct-age-tab-10" aria-controls="oct-age-10" aria-selected="false" tabindex="-1">Age 10</button></div><div class="hbom-tabs__panel oct-age-panel is-active" role="tabpanel" id="oct-age-6" aria-labelledby="oct-age-tab-6"><figure class="two-up-figure"><div class="two-up-grid">
+ <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="age-6" src="../../assets/img/oct_persona_age6.svg" alt="Age 6 persona" role="button" tabindex="0" aria-label="Open age 6 persona enlarged"></figure>
+ <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="age-6" src="../../assets/img/oct_jm_age6.svg" alt="Age 6 journey map" role="button" tabindex="0" aria-label="Open age 6 journey map enlarged"></figure>
+ </div><figcaption class="figure-caption">Age 6, scared. Needs support before and during the first close interaction.</figcaption></figure></div><div class="hbom-tabs__panel oct-age-panel" role="tabpanel" id="oct-age-10" aria-labelledby="oct-age-tab-10"><figure class="two-up-figure"><div class="two-up-grid">
+ <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="age-10" src="../../assets/img/oct_persona_age10.svg" alt="Age 10 persona" role="button" tabindex="0" aria-label="Open age 10 persona enlarged"></figure>
+ <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="age-10" src="../../assets/img/oct_jm_age10.svg" alt="Age 10 journey map" role="button" tabindex="0" aria-label="Open age 10 journey map enlarged"></figure>
+ </div><figcaption class="figure-caption">Age 10, bored. Needs a reason to stay engaged once the scan begins.</figcaption></figure></div></div>
+        <p>That divergence became the brief: one character system that could hold both, starting with Sam as the first direction to develop.</p>
+      </div></div></section>
 
     <!-- CHARACTER DIRECTIONS -->
     <section class="project-section project-section--context">
@@ -699,7 +698,7 @@
         <p class="project-section__eyebrow">Ideation</p>
         <h2 class="section-icon-title project-section__title">Character Directions</h2>
         <div class="project-section__body">
-          <p>We diverged across the design team, developing 10 character concepts across animal, spy, medical, robot, and space themes. I proposed Optic, one of the four concepts that advanced. We then converged through a <span class="text-mint" style="color: #2457c5; font-weight: 400;">team-based concept review</span>, weighing each direction against comfort and engagement and against feasibility with robotics, digital fabrication, and clinical collaborators. Materials couldn't add weight to the robot's joints, and surfaces had to withstand repeated cleaning with medical wipes.</p>
+          <p>We developed 10 character concepts. I proposed Optic, one of the four that advanced, narrowed through <span class="text-mint" style="color: #2457c5; font-weight: 400;">team review</span> against comfort, engagement, and feasibility with robotics, digital fabrication, and clinical collaborators. Materials couldn't add weight to the robot's joints, and surfaces had to withstand repeated cleaning.</p>
           <figure class="oct-character-directions-figure">
             <div class="oct-character-directions-grid">
               <figure class="oct-character-directions-panel">
@@ -717,7 +716,7 @@
               </figure>
             </div>
           </figure>
-          <p>The four selected concepts became <span class="text-mint" style="color: #2457c5; font-weight: 400;">character boards</span> and the basis for the pre-exposure demos used in the caregiver study. I wrote the content and copy for Optic, while illustrations were done by teammates.</p>
+          <p>The four concepts became the <span class="text-mint" style="color: #2457c5; font-weight: 400;">character boards</span> used in the caregiver study. I wrote Optic's content, with teammates illustrated.</p>
         </div>
       </div>
 
@@ -727,12 +726,12 @@
     <section class="project-section project-section--context">
       <div class="content-container">
         <p class="project-section__eyebrow">Ideation</p>
-        <h2 class="section-icon-title project-section__title">Pre-Exposure Prototypes</h2>
+        <h2 class="section-icon-title project-section__title">Pre-Exposure Videos</h2>
         <div class="project-section__body">
-          <p>To evaluate each character as an experience rather than a static board, the team created 4 <span class="text-mint" style="color: #2457c5; font-weight: 400;">low-fidelity pre-exposure videos</span> using 3D-printed robot forms and simple props. I <span class="text-mint" style="color: #2457c5; font-weight: 400;">storyboarded</span> the overall interaction of a child with Sam. The team used it as a shared template for all 4 characters, adjusting the dialogue and character details for each.</p>
-          <p>Each video showed how a character could introduce the scan and give a child a role in the experience. We used these prototypes as stimuli in the caregiver evaluation.</p>
+          <p>To test the four directions with caregivers, we turned each character board into a <span class="text-mint" style="color: #2457c5; font-weight: 400;">low-fidelity pre-exposure video</span>, filmed with 3D-printed robot forms and simple props. I <span class="text-mint" style="color: #2457c5; font-weight: 400;">storyboarded</span> Sam's interaction with a child, and the team reused it as the shared template for the other three.</p>
           <figure class="single-tile-figure">
             <div class="single-tile"><img src="../../assets/img/oct_storyboard.png" alt="Sam the Ranger pre-exposure video storyboard"></div>
+            <figcaption class="figure-caption">Sam's storyboard, used as the shared template for all four pre-exposure videos.</figcaption>
           </figure>
         </div>
       </div>
@@ -803,18 +802,7 @@
               <img src="../../assets/img/oct_mockup1.png" alt="Sam the Ranger facing a seated patient">
               <figcaption class="figure-caption">Sam the Ranger faces a seated patient.</figcaption>
             </figure>
-            <figure class="oct-mockup-full">
-              <div class="oct-before-after" data-oct-before-after>
-                <img class="oct-before-after__image" src="../../assets/img/oct_mockup2_before.png" alt="Before: Sam's hat and camera housing without the ranger costume">
-                <div class="oct-before-after__after"><img class="oct-before-after__image" src="../../assets/img/oct_mockup2_after.png" alt=""></div>
-                <span class="oct-before-after__line" aria-hidden="true"></span>
-                <input class="oct-before-after__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after mockup images">
-                <span class="oct-before-after__handle" aria-hidden="true"></span>
-                <span class="oct-before-after__label oct-before-after__label--before" aria-hidden="true">Before</span>
-                <span class="oct-before-after__label oct-before-after__label--after" aria-hidden="true">After</span>
-              </div>
-              <figcaption class="figure-caption">Detail of Sam’s hat and camera housing, wrapped in the ranger costume.</figcaption>
-            </figure>
+
           </div>
           <p>I mapped the storyboard into a <span class="text-mint" style="color: #2457c5; font-weight: 400;">service blueprint</span> for a broader experience easier to review and extend to future character directions.</p>
           <figure class="single-tile-figure oct-iteration-blueprint">
