@@ -6578,10 +6578,6 @@ body.is-settled #heroCopy [data-copy-line] {
     padding-top: 1.75rem;
     padding-bottom: var(--hbom-divider-space);
   }
-  .project-page--hbom .ps-block + .ps-block {
-    border-top: 1px solid var(--hbom-rule);
-    padding-top: var(--hbom-divider-space);
-  }
   .project-page--hbom .project-meta {
     gap: 1.5rem;
   }
