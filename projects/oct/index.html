@@ -261,6 +261,7 @@
     .project-page--oct .oct-robot-views__item:nth-child(1) .oct-robot-views__tile { aspect-ratio: 1.6 / 1; }
     .project-page--oct .oct-robot-views__item:nth-child(2) .oct-robot-views__tile { aspect-ratio: 1494 / 752; }
     .project-page--oct .oct-robot-views__item:nth-child(3) .oct-robot-views__tile { aspect-ratio: 920 / 1020; }
+    .project-page--oct .oct-robot-views__tile picture { display: contents; }
     .project-page--oct .oct-robot-views__tile img {
       display: block;
       width: 100%;
@@ -287,8 +288,8 @@
       .project-page--oct .oct-character-directions-grid { grid-template-columns: 1fr; }
       .project-page--oct .oct-research-publications { grid-template-columns: 1fr; }
       .project-page--oct .oct-robot-views__grid { grid-template-columns: 1fr; }
-      .project-page--oct .oct-robot-views__tile { aspect-ratio: auto; background: transparent; }
-      .project-page--oct .oct-robot-views__tile img { width: 100%; height: auto; }
+      .project-page--oct .oct-robot-views__item:nth-child(n) .oct-robot-views__tile { aspect-ratio: auto; background: transparent; }
+      .project-page--oct .oct-robot-views__tile img { width: 100%; height: auto; object-fit: contain; }
     }
 
     /* Survey Results stat grid: down to 3 cards after dropping the
@@ -592,15 +593,15 @@
           <figure class="oct-robot-views">
             <div class="oct-robot-views__grid">
               <figure class="oct-robot-views__item">
-                <div class="oct-robot-views__tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="robot-views" src="../../assets/img/oct_external%20view.png" alt="The robotic OCT arm viewed from above" role="button" tabindex="0" aria-label="Open robotic arm view enlarged"></div>
+                <div class="oct-robot-views__tile"><picture><source media="(max-width: 680px)" srcset="../../assets/img/oct-external-view-mobile.webp"><img class="oct-lightbox-trigger" data-oct-lightbox-group="robot-views" src="../../assets/img/oct_external%20view.png" alt="The robotic OCT arm viewed from above" role="button" tabindex="0" aria-label="Open robotic arm view enlarged"></picture></div>
                 <figcaption class="oct-robot-views__caption">The robotic arm from above.</figcaption>
               </figure>
               <figure class="oct-robot-views__item">
-                <div class="oct-robot-views__tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="robot-views" data-lightbox-trim src="../../assets/img/oct_pupil%20view.png?v=20261104c" alt="Pupil cameras tracking each eye during an OCT scan" role="button" tabindex="0" aria-label="Open pupil camera view enlarged"></div>
+                <div class="oct-robot-views__tile"><picture><source media="(max-width: 680px)" srcset="../../assets/img/oct-pupil-view-mobile.webp"><img class="oct-lightbox-trigger" data-oct-lightbox-group="robot-views" data-lightbox-trim src="../../assets/img/oct_pupil%20view.png?v=20261104c" alt="Pupil cameras tracking each eye during an OCT scan" role="button" tabindex="0" aria-label="Open pupil camera view enlarged"></picture></div>
                 <figcaption class="oct-robot-views__caption">Pupil cameras tracking the left, right, and downward eye position.</figcaption>
               </figure>
               <figure class="oct-robot-views__item">
-                <div class="oct-robot-views__tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="robot-views" data-lightbox-trim src="../../assets/img/oct_face%20identification%20view.png" alt="Resulting face detection locating the eyes from the camera feeds" role="button" tabindex="0" aria-label="Open resulting face detection enlarged"></div>
+                <div class="oct-robot-views__tile"><picture><source media="(max-width: 680px)" srcset="../../assets/img/oct-face-identification-view-mobile.webp"><img class="oct-lightbox-trigger" data-oct-lightbox-group="robot-views" data-lightbox-trim src="../../assets/img/oct_face%20identification%20view.png" alt="Resulting face detection locating the eyes from the camera feeds" role="button" tabindex="0" aria-label="Open resulting face detection enlarged"></picture></div>
                 <figcaption class="oct-robot-views__caption">Resulting face detection.</figcaption>
               </figure>
             </div>
