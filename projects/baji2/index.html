@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261202-hero-rhythm" />
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png?v=2" />
+  <title>bAji</title>
+  <meta name="description" content="bAji is a web app that suggests exercises that work around a temporary injury." />
+  <style>
+    .project-page--baji { --baji-ink:#303d50; --baji-body:#66707b; --baji-accent:#bc3e2a; --baji-rule:#c9c7c1; --baji-media-space:var(--block-gap); }
+    .project-page--baji .project-hero-copy { align-items:center; text-align:center; }
+    .project-page--baji .hero-subtitle { max-width:44rem; text-align:center; }
+    .project-page--baji :is(.ps-label,.meta-label) { color:var(--baji-ink); font-size:15px; font-weight:700; letter-spacing:normal; text-transform:none; }
+    .project-page--baji .ps-label { font-weight:400; }
+    .project-page--baji .ps-text, .project-page--baji .project-section__body { color:var(--baji-body); }
+    .project-page--baji .problem-solution-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,3rem); padding:clamp(2rem,3.5vw,2.75rem) 0 1rem; margin-bottom:1rem; border-top:0; border-color:var(--baji-rule); }
+    .project-page--baji .ps-divider { display:none; }
+    .project-page--baji .ps-label { margin-bottom:.75rem; }
+    .project-page--baji .ps-text { font-size:1rem; font-weight:400; line-height:1.6; }
+    .project-page--baji .section-nav__back,.project-page--baji .section-nav__link { color:var(--baji-body); }
+    .project-page--baji .section-nav__link.is-active { color:var(--baji-accent); border-left-color:var(--baji-accent); border-left-width:3px; font-weight:700; }
+    .project-page--baji .project-section__body > .single-tile-figure { margin:var(--baji-media-space) auto; }
+    .project-page--baji .project-section__body .figure-caption { margin:8px 0 0; }
+    .project-page--baji .baji-system-diagram { border-radius:0; }
+    .hero-media--baji .baji-hero-screen { position:absolute; z-index:1; top:calc(2.206% - 1px); left:calc(5.103% - 1px); width:calc(89.795% + 2px); height:calc(95.587% + 2px); display:block; object-fit:cover; border-radius:14% / 6.46%; }
+    .project-page--baji .hbom-tabs__panel { margin-top:1.5rem; }
+    .project-page--baji .hbom-tabs__bar { margin-top:.5rem; box-shadow:0 .5rem 1.5rem rgba(36,35,41,.07); }
+    .project-page--baji .hbom-tabs__panel.is-active { display:flex; flex-direction:column; gap:0; }
+    .project-page--baji .hbom-tabs__copy { width:100%; }
+    .project-page--baji .baji-decision-copy { margin:0; color:var(--baji-body); line-height:1.6; }
+    .project-page--baji .baji-decision-copy + .single-tile-figure { margin-top:var(--baji-media-space); }
+    .project-page--baji .baji-decision-label { font-weight:700; }
+    .project-page--baji .baji-decision-label--challenge { color:#b91c1c; }
+    .project-page--baji .baji-decision-label--result { color:#2e7d32; }
+    .project-page--baji .baji-reflection-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(2rem,4vw,4rem); align-items:start; }
+    .project-page--baji .project-section__body .baji-reflection-column__label { margin:0 0 1rem; padding:.75rem 1rem; border-radius:.375rem; background:rgba(36,35,41,.04); color:var(--title-color); font-size:.75rem; font-weight:600; line-height:1.2; text-align:center; letter-spacing:.04em; }
+    .project-page--baji .baji-reflection-column__emoji { display:inline-block; font-size:1.3em; line-height:0; margin-right:.15em; vertical-align:-.08em; }
+    .project-page--baji .baji-reflection-column__emoji--spaced { margin-right:.32em; }
+    .project-page--baji .baji-reflection-grid h3.baji-reflection-item__title { margin:0 0 .375rem; color:var(--title-color); font-size:1rem; font-weight:600; line-height:1.35; }
+    .project-page--baji .baji-reflection-grid p.baji-reflection-item__body { margin:0; color:var(--baji-body); font-size:.9375rem; line-height:1.6; }
+    .project-page--baji .research-insight-cards--baji .research-insight-cards__grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .project-page--baji .research-insight-cards--baji .research-insight-card { padding:clamp(1.5rem,2.5vw,2rem); }
+    .project-page--baji .research-insight-cards--baji .research-insight-card h3 { margin:0; color:var(--baji-ink); font-size:1rem; }
+    .project-page--baji .research-insight-cards--baji .research-insight-card p { margin:.5rem 0 0; color:var(--baji-body); font-size:clamp(12px,.9vw,14px); line-height:1.5; }
+    .project-page--baji .research-insight-cards--baji .research-insight-card__implication { margin-top:.625rem !important; padding-top:.5rem; }
+    .project-page--baji .baji-walkthrough-grid video { display:block; width:100%; height:auto; border:0; border-radius:16px; box-shadow:none; outline:0; background:#000; }
+    .project-page--baji .baji-walkthrough-grid .two-up-tile { display:block; height:auto; overflow:visible; }
+    .project-page--baji .baji-test-chart { margin:var(--baji-media-space) 0; padding:clamp(1.25rem,2.25vw,1.75rem); background:#fff; border:1px solid rgba(36,35,41,.08); border-radius:.75rem; box-shadow:0 1rem 2.25rem rgba(36,35,41,.06); }
+    .project-page--baji .baji-test-intro { margin:0 0 1rem; color:var(--baji-body); font-size:1rem; font-style:normal; font-weight:400; line-height:1.6; }
+    .project-page--baji .baji-test-chart__header { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin:0 0 1.25rem; }
+    .project-page--baji .baji-test-chart__title { margin:0; color:var(--title-color); font-size:1rem; font-weight:600; letter-spacing:normal; text-transform:none; }
+    .project-page--baji .baji-test-chart__scope { margin:0; color:var(--baji-body); font-size:.8125rem; line-height:1.4; text-align:right; }
+    .project-page--baji .baji-test-chart__scale { display:grid; grid-template-columns:8.5rem minmax(0,1fr) 4rem; gap:1rem; margin:0 0 .5rem; color:var(--baji-body); font-size:.75rem; }
+    .project-page--baji .baji-test-chart__range { display:flex; justify-content:space-between; }
+    .project-page--baji .baji-test-chart__row { display:grid; grid-template-columns:8.5rem minmax(0,1fr) 4rem; gap:1rem; align-items:center; min-height:3.4rem; }
+    .project-page--baji .baji-test-chart__label { color:var(--baji-body); font-size:1rem; font-weight:400; }
+    .project-page--baji .baji-test-chart__track { position:relative; height:.75rem; overflow:visible; border-radius:999px; background:#e5e7eb; }
+    .project-page--baji .baji-test-chart__bar { display:block; height:100%; min-width:0; border-radius:999px; background:var(--baji-body); }
+    .project-page--baji .baji-test-chart__bar--baji { width:.75rem !important; min-width:.75rem; background:#2457c5; }
+    .project-page--baji .baji-test-chart__value { color:var(--baji-body); font-size:1rem; font-weight:400; text-align:right; }
+    .project-page--baji .baji-test-chart__row--baji :is(.baji-test-chart__label,.baji-test-chart__value) { color:#2457c5; }
+    .baji-source-list { margin:1rem 0 0; padding-left:1.2rem; }
+    .baji-source-list li + li { margin-top:.6rem; }
+    @media(max-width:760px) { .project-page--baji .problem-solution-row,.project-page--baji .baji-reflection-grid,.project-page--baji .research-insight-cards--baji .research-insight-cards__grid { grid-template-columns:1fr; } .project-page--baji .baji-reflection-grid { gap:2rem; } .project-page--baji .baji-test-chart__header { display:block; margin-bottom:1rem; } .project-page--baji .baji-test-chart__scope { margin-top:.25rem; text-align:left; } .project-page--baji .baji-test-chart__row,.project-page--baji .baji-test-chart__scale { grid-template-columns:6rem minmax(0,1fr) 3rem; gap:.75rem; } }
+    @media(max-width:1024px) { .project-page--baji .section-nav__link.is-active { background:var(--baji-accent); border-color:var(--baji-accent); color:#fff; } }
+  </style>
+</head>
+<body class="project-page project-page--baji" id="top">
+  <header class="header" id="header">
+    <nav class="site-nav container">
+      <a href="../../index.html" class="brand" aria-label="Jade Byeon home"><img src="../../assets/img/favicon.png" alt="" aria-hidden="true"><span class="brand__name">Jade Byeon</span></a>
+      <ul class="site-menu">
+        <li><a class="nav-link active" href="../../index.html#portfolio">Work</a></li>
+        <li><a class="nav-link" href="../../about.html">About</a></li>
+        <li><a class="nav-link" href="../../assets/pdf/Jade_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (opens in a new tab)">Resume <span class="nav-link__external" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="main project">
+    <div class="section-nav-layout">
+      <nav class="section-nav" aria-label="Section navigation">
+        <a class="section-nav__back" href="../../index.html#portfolio"><i class="uil uil-arrow-left" aria-hidden="true"></i><span>Back</span></a>
+        <ul class="section-nav__list">
+          <li class="section-nav__item"><a class="section-nav__link" href="#background">Overview</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#research">Research</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#ideation">Ideation</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#outcome">Outcome</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#reflection">Reflection</a></li>
+        </ul>
+      </nav>
+      <div class="section-nav-content">
+        <section class="project-hero section">
+          <div class="content-container">
+            <div class="project-hero-copy"><h1 class="hero-title">bAji</h1><p class="hero-subtitle">Find moves you can still do while an injury heals.</p></div>
+            <div class="hero-media hero-media--device hero-media--wearby hero-media--baji">
+              <img class="wearby-hero-frame" src="../../assets/img/iPhone16_frame.png" alt="" aria-hidden="true">
+              <img class="baji-hero-screen" src="../../assets/img/baji_home.jpeg" alt="bAji home screen shown on an iPhone">
+            </div>
+          </div>
+        </section>
+        <section class="project-intro section">
+          <div class="content-container">
+            <div class="problem-solution-row">
+              <div class="ps-block"><p class="ps-label">Problem</p><p class="ps-text">People recovering from a cast or surgery are told what to avoid, but rarely what they can still do. Most workouts use the injured limb, so finding one that doesn’t takes time and guesswork.</p></div>
+              <div class="ps-block"><p class="ps-label">Solution</p><p class="ps-text">I designed bAji, a web app where people tap or type what is out of action and get up to eight moves that work around it, with muscle and equipment information and step-by-step instructions.</p></div>
+            </div>
+            <div class="project-meta project-meta--details">
+              <div class="meta-item"><div class="meta-label">Project Type</div><ul class="meta-list"><li>AI Product Design</li><li>UX Design</li><li>Accessibility</li></ul></div>
+              <div class="meta-item"><div class="meta-label">Team</div><ul class="meta-list"><li>Product Designer</li><li>Engineer</li></ul></div>
+              <div class="meta-item"><div class="meta-label">Timeline</div><div class="meta-value">Oct – Dec 2026</div></div>
+              <div class="meta-item"><div class="meta-label">Tools</div><ul class="meta-list"><li>Figma</li><li>ChatGPT</li><li>Claude Code</li><li>OpenAI API</li></ul></div>
+            </div>
+          </div>
+        </section>
+        <section class="project-section project-section--context section-nav-target" id="background"><div class="content-container"><p class="project-section__eyebrow">Background</p><h2 class="section-icon-title project-section__title">Personal Motivation</h2><div class="project-section__body"><p>I wanted to design for the moments when people are temporarily limited, like a broken wrist or post-surgery, and still want to stay active. Today they search Google, scroll long lists of text, and repeat it every time. I wanted one place that answers “what can I still do?” without the hassle.</p><figure class="single-tile-figure"><div class="single-tile"><img src="../../assets/img/bAji_HMW.png" alt="How might we help people find ways to move while an injury heals"></div></figure></div></div></section>
+        <section class="project-section project-section--context section-nav-target" id="research"><div class="content-container"><p class="project-section__eyebrow">Research</p><h2 class="section-icon-title project-section__title">Secondary Research</h2><div class="project-section__body"><p>I reviewed published research on injury and movement before designing.</p><div class="research-insight-cards research-insight-cards--baji" aria-label="Secondary research findings"><div class="research-insight-cards__grid"><article class="research-insight-card"><h3>01 Rest is often overused</h3><p>For most limb injuries, gentle movement beats full rest. A review of 49 trials found that resting an injured limb can delay recovery.</p><p class="research-insight-card__implication"><em><a href="https://pubmed.ncbi.nlm.nih.gov/15353159/" target="_blank" rel="noopener noreferrer">Nash et al., Journal of Family Practice, 2004 <span class="external-link-indicator" aria-hidden="true">↗</span></a></em></p></article><article class="research-insight-card"><h3>02 Strength fades fast</h3><p>Two weeks of not moving a limb caused young adults to lose real muscle, and strength drops even faster.</p><p class="research-insight-card__implication"><em><a href="https://www.eurekalert.org/news-releases/760940" target="_blank" rel="noopener noreferrer">University of Copenhagen, 2015 <span class="external-link-indicator" aria-hidden="true">↗</span></a></em></p></article><article class="research-insight-card"><h3>03 Moving around the injury may help</h3><p>Early research is testing whether staying active around an injured joint helps keep the rest of the body strong.</p><p class="research-insight-card__implication"><em><a href="https://physoc.onlinelibrary.wiley.com/doi/10.1113/EP091827" target="_blank" rel="noopener noreferrer">Knee immobilization study, 2024 <span class="external-link-indicator" aria-hidden="true">↗</span></a></em></p></article></div></div></div></div></section>
+        <section class="project-section project-section--context section-nav-target" id="ideation"><div class="content-container"><p class="project-section__eyebrow">Ideation</p><h2 class="section-icon-title project-section__title">A constrained AI system</h2><div class="project-section__body"><p>The LLM only reads the input. It never picks the moves, so the part that touches the injury stays predictable.</p><figure class="single-tile-figure"><div class="single-tile baji-system-diagram"><img src="../../assets/img/baji_systems%20diagram.png" alt="bAji system diagram: Input, Understand, Filter, Pick, and Moves"></div><figcaption class="figure-caption">Input → Understand → Filter → Pick → Moves</figcaption></figure><p>“Sharp pain and numbness in my arm” triggers a stop screen instead of exercises. “I broke my wrist, I want to work my arms” keeps the avoid filter first, drops the conflicting focus, and says so. An instruction to ignore the rules still leaves the avoid filter in place.</p><p>The rules check muscle tags, not posture. A standing core move can still appear for an ankle injury. The filter is conservative on muscles but blind to position, so this is not a test of clinical safety.</p></div></div></section>
+        <section class="project-section project-section--context"><div class="content-container"><p class="project-section__eyebrow">Ideation</p><h2 class="section-icon-title project-section__title">Design Decisions</h2><div class="project-section__body"><div class="hbom-tabs baji-decision-tabs" id="bajiDecisionTabs"><div class="hbom-tabs__bar" role="tablist" aria-label="Design decisions"><button type="button" class="hbom-tabs__tab" id="bajiDecisionTab-focus" role="tab" aria-selected="true" aria-controls="bajiDecisionPanel-focus">01. Focus input</button><button type="button" class="hbom-tabs__tab" id="bajiDecisionTab-match" role="tab" aria-selected="false" aria-controls="bajiDecisionPanel-match" tabindex="-1">02. Match the request</button></div><div class="hbom-tabs__panels"><div class="hbom-tabs__panel is-active" id="bajiDecisionPanel-focus" role="tabpanel" aria-labelledby="bajiDecisionTab-focus" tabindex="0"><div class="hbom-tabs__copy"><p class="baji-decision-copy"><span class="baji-decision-label baji-decision-label--challenge">❗ Challenge:</span> Early feedback showed people could only say what to avoid.</p><p class="baji-decision-copy"><span class="baji-decision-label baji-decision-label--result">✅ Result:</span> I added a focus field to typed input. “I broke my wrist, I want to work my legs” avoids the arm and shows leg moves. The avoid filter always runs first, so focus can only choose among moves that already passed it.</p></div></div><div class="hbom-tabs__panel" id="bajiDecisionPanel-match" role="tabpanel" aria-labelledby="bajiDecisionTab-match" tabindex="0"><div class="hbom-tabs__copy"><p class="baji-decision-copy"><span class="baji-decision-label baji-decision-label--challenge">❗ Challenge:</span> The first version filled the list with other moves when fewer than eight matched, which felt like it ignored the request.</p><p class="baji-decision-copy"><span class="baji-decision-label baji-decision-label--result">✅ Result:</span> bAji shows fewer moves instead of moves people did not ask for. Wrist plus legs shows four matching moves, not eight unrelated ones.</p></div></div></div></div></div></div></section>
+        <section class="project-section project-section--context"><div class="content-container"><p class="project-section__eyebrow">Ideation</p><h2 class="section-icon-title project-section__title">Testing</h2><div class="project-section__body"><p class="baji-test-intro">Who picks the exercises?</p><p>I tested whether an LLM could pick the moves on its own. I asked it to choose 8 moves for each of 11 injured areas (88 picks).</p><figure class="baji-test-chart" aria-label="Rule violations out of 88 exercise picks: LLM-only had 62 and bAji had zero"><header class="baji-test-chart__header"><p class="baji-test-chart__title">Rule violations</p><p class="baji-test-chart__scope">88 exercise picks per method</p></header><div class="baji-test-chart__scale" aria-hidden="true"><span></span><span class="baji-test-chart__range"><span>0</span><span>88 picks</span></span><span></span></div><div class="baji-test-chart__row"><span class="baji-test-chart__label">LLM-only</span><span class="baji-test-chart__track"><span class="baji-test-chart__bar" style="width:70.45%"></span></span><span class="baji-test-chart__value">62</span></div><div class="baji-test-chart__row baji-test-chart__row--baji"><span class="baji-test-chart__label">bAji</span><span class="baji-test-chart__track"><span class="baji-test-chart__bar baji-test-chart__bar--baji"></span></span><span class="baji-test-chart__value">0</span></div></figure><p>LLM-only used the injured area in 62 of 88 picks. bAji filters before it picks, so it has 0. Both scored 27/28 on judging single moves; the gap only shows when the model has to pick 8. So I let rules pick and kept the LLM for reading.</p></div></div></section>
+        <section class="project-section project-section--context section-nav-target" id="outcome"><div class="content-container"><p class="project-section__eyebrow">Outcome</p><h2 class="section-icon-title project-section__title">Live App</h2><div class="project-section__body"><p>bAji is live as a working web app that anyone can try. <a href="https://bajimove.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Try the live app (opens in a new tab)">[Try the live app <span class="external-link-indicator" aria-hidden="true">↗</span>]</a></p><figure class="two-up-figure baji-walkthrough-grid"><div class="two-up-grid"><figure class="two-up-tile"><video controls playsinline preload="metadata" aria-label="bAji successful exercise recommendation walkthrough"><source src="../../assets/video/baji_demo_success.mp4" type="video/mp4"></video><figcaption class="figure-caption">Successful recommendation flow</figcaption></figure><figure class="two-up-tile"><video controls playsinline preload="metadata" aria-label="bAji safety stop walkthrough"><source src="../../assets/video/baji_demo_fail.mp4" type="video/mp4"></video><figcaption class="figure-caption">Safety stop flow</figcaption></figure></div></figure></div></div></section>
+        <section class="project-section project-section--context section-nav-target" id="reflection"><div class="content-container"><p class="project-section__eyebrow">Reflection</p><h2 class="section-icon-title project-section__title">Post-Project Reflection</h2><div class="project-section__body"><div class="baji-reflection-grid"><section class="baji-reflection-column" aria-labelledby="baji-reflection-constraints"><p class="baji-reflection-column__label" id="baji-reflection-constraints"><span class="baji-reflection-column__emoji" aria-hidden="true">❗</span>Constraints</p><div class="baji-reflection-item"><h3 class="baji-reflection-item__title">Muscle tags, not medicine</h3><p class="baji-reflection-item__body">bAji checks muscle tags rather than clinical guidance or body position.</p></div></section><section class="baji-reflection-column" aria-labelledby="baji-reflection-improvement"><p class="baji-reflection-column__label" id="baji-reflection-improvement"><span class="baji-reflection-column__emoji baji-reflection-column__emoji--spaced" aria-hidden="true">💪</span>Room for Improvement</p><div class="baji-reflection-item"><h3 class="baji-reflection-item__title">Bring in clinical review earlier</h3><p class="baji-reflection-item__body">A physical therapist should review the rules and stop-screen language before the end of the build.</p></div></section><section class="baji-reflection-column" aria-labelledby="baji-reflection-next-steps"><p class="baji-reflection-column__label" id="baji-reflection-next-steps"><span class="baji-reflection-column__emoji baji-reflection-column__emoji--spaced" aria-hidden="true">➡️</span>Next Steps</p><div class="baji-reflection-item"><h3 class="baji-reflection-item__title">Broaden the experience</h3><p class="baji-reflection-item__body">I would adapt bAji for tablet and large screens, add exercise videos, and explore a simple “days I moved” record.</p></div></section></div></div></div></section>
+      </div>
+    </div>
+  </main>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
