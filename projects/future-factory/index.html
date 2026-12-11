@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261202-hero-rhythm">
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png?v=2">
+  <title>Future Factory 2035</title>
+  <meta name="description" content="A futures-design Starter Kit and workshop for small manufacturers preparing for 2035.">
+  <style>
+    .project-page--future-factory { --future-ink:#19313f; --future-body:#58707a; --future-accent:#0c8694; --future-rule:#c5d8da; }
+    .project-page--future-factory .project-hero-copy { align-items:center; text-align:center; }
+    .project-page--future-factory .hero-subtitle { max-width:44rem; text-align:center; }
+    .project-page--future-factory .future-hero-media { margin:var(--block-gap) 0 0; border-radius:24px; overflow:hidden; box-shadow:0 1rem 2.25rem rgba(36,35,41,.09); }
+    .project-page--future-factory .future-hero-media img { display:block; width:100%; height:auto; }
+    .project-page--future-factory :is(.ps-label,.meta-label) { color:var(--future-ink); font-size:15px; font-weight:700; letter-spacing:normal; text-transform:none; }
+    .project-page--future-factory .ps-label { font-weight:400; }
+    .project-page--future-factory .ps-text, .project-page--future-factory .project-section__body { color:var(--future-body); }
+    .project-page--future-factory .problem-solution-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,3rem); padding:clamp(2rem,3.5vw,2.75rem) 0 1rem; margin-bottom:1rem; border-top:0; }
+    .project-page--future-factory .ps-divider { display:none; }
+    .project-page--future-factory .ps-label { margin-bottom:.75rem; }
+    .project-page--future-factory .ps-text { font-size:1rem; font-weight:400; line-height:1.6; }
+    .project-page--future-factory .project-meta--details { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .project-page--future-factory .section-nav__back,.project-page--future-factory .section-nav__link { color:var(--future-body); }
+    .project-page--future-factory .section-nav__link.is-active { color:var(--future-accent); border-left-color:var(--future-accent); border-left-width:3px; font-weight:700; }
+    .project-page--future-factory .project-section__body > p + h3 { margin-top:var(--block-gap); }
+    .project-page--future-factory .future-scenarios { margin:var(--block-gap) 0; }
+    .project-page--future-factory .future-scenario { margin:0; color:var(--future-body); font-size:1rem; line-height:1.6; }
+    .project-page--future-factory .future-scenario + .future-scenario { margin-top:1rem; }
+    .project-page--future-factory .future-scenario__label { color:var(--title-color); font-weight:600; }
+    .project-page--future-factory .future-decision { margin:var(--block-gap) 0; }
+    .project-page--future-factory .future-decision h3 { margin:0 0 .75rem; color:var(--title-color); font-size:1rem; font-weight:600; line-height:1.35; }
+    .project-page--future-factory .future-decision p { margin:0; color:var(--future-body); font-size:1rem; line-height:1.6; }
+    .project-page--future-factory .future-decision p + p { margin-top:1rem; }
+    .project-page--future-factory .future-decision__label { font-weight:600; }
+    .project-page--future-factory .future-decision__label--challenge { color:#b91c1c; }
+    .project-page--future-factory .future-decision__label--result { color:#2e7d32; }
+    .project-page--future-factory .future-decision-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,2vw,1.5rem); align-items:start; margin:var(--block-gap) 0 0; }
+    .project-page--future-factory .future-decision-gallery figure { display:grid; grid-template-rows:minmax(0,1fr) auto; margin:0; }
+    .project-page--future-factory .future-decision-gallery img { display:block; width:100%; aspect-ratio:3 / 4; height:auto; object-fit:contain; border-radius:16px; box-shadow:0 1rem 2.25rem rgba(36,35,41,.09); cursor:zoom-in; }
+    .project-page--future-factory .future-decision-gallery figcaption { margin:8px 0 0; color:var(--text-color-light); font-size:clamp(12px,.9vw,14px); text-align:center; }
+    .project-page--future-factory .future-outcome-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,2vw,1.5rem); margin:var(--block-gap) 0; }
+    .project-page--future-factory .future-outcome-gallery figure { margin:0; }
+    .project-page--future-factory .future-outcome-gallery img { display:block; width:100%; height:auto; border-radius:16px; box-shadow:0 1rem 2.25rem rgba(36,35,41,.09); cursor:zoom-in; }
+    .project-page--future-factory .future-outcome-gallery figcaption { grid-column:1 / -1; margin:0; color:var(--text-color-light); font-size:clamp(12px,.9vw,14px); text-align:center; }
+    .project-page--future-factory .future-outcomes { margin:var(--block-gap) 0 0; padding-left:1.2rem; }
+    .project-page--future-factory .future-outcomes li { color:var(--future-body); line-height:1.6; }
+    .project-page--future-factory .future-outcomes li + li { margin-top:.75rem; }
+    .project-page--future-factory .single-tile [data-future-lightbox] { cursor:zoom-in; }
+    .project-page--future-factory .future-iteration-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2vw,1.5rem); margin:var(--block-gap) 0; }
+    .project-page--future-factory .future-iteration-grid figure { margin:0; }
+    .project-page--future-factory .future-iteration-grid--english { grid-template-columns:1fr; margin:var(--block-gap) 0 0; }
+    .project-page--future-factory .future-iteration-grid--translations { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .project-page--future-factory .future-iteration-grid img { display:block; width:100%; aspect-ratio:1.294 / 1; object-fit:cover; border-radius:16px; box-shadow:0 1rem 2.25rem rgba(36,35,41,.09); cursor:zoom-in; }
+    .project-page--future-factory .future-iteration-grid figcaption { margin:8px 0 0; color:var(--text-color-light); font-size:clamp(12px,.9vw,14px); text-align:center; }
+    .project-page--future-factory .future-iteration-copy { margin-top:var(--block-gap); }
+    .project-page--future-factory .future-iteration-copy p { margin:0; color:var(--future-body); font-size:1rem; line-height:1.6; }
+    .project-page--future-factory .future-iteration-copy p + p { margin-top:1rem; }
+    .future-lightbox { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:2rem; background:rgba(25,49,63,.86); opacity:0; pointer-events:none; transition:opacity .2s ease; }
+    .future-lightbox.is-open { opacity:1; pointer-events:auto; }
+    .future-lightbox__image { display:block; max-width:min(92vw,1100px); max-height:84vh; border-radius:12px; box-shadow:0 1.5rem 4rem rgba(0,0,0,.3); }
+    .future-lightbox__close { position:fixed; top:1rem; right:1rem; width:2.75rem; height:2.75rem; border:0; border-radius:50%; background:#fff; color:var(--title-color); cursor:pointer; font-size:1.5rem; line-height:1; }
+    @media(max-width:760px) { .project-page--future-factory .problem-solution-row,.project-page--future-factory .project-meta--details,.project-page--future-factory .future-decision-gallery,.project-page--future-factory .future-outcome-gallery { grid-template-columns:1fr; } .project-page--future-factory .future-outcome-gallery figcaption { grid-column:auto; } .project-page--future-factory .future-iteration-grid { grid-template-columns:1fr; max-width:32rem; margin-inline:auto; } }
+    @media(max-width:1024px) { .project-page--future-factory .section-nav__link.is-active { background:var(--future-accent); border-color:var(--future-accent); color:#fff; } }
+  </style>
+</head>
+<body class="project-page project-page--future-factory" id="top">
+  <header class="header" id="header">
+    <nav class="site-nav container">
+      <a href="../../index.html" class="brand" aria-label="Jade Byeon home"><img src="../../assets/img/favicon.png" alt="" aria-hidden="true"><span class="brand__name">Jade Byeon</span></a>
+      <ul class="site-menu">
+        <li><a class="nav-link active" href="../../index.html#portfolio">Work</a></li>
+        <li><a class="nav-link" href="../../about.html">About</a></li>
+        <li><a class="nav-link" href="../../assets/pdf/Jade_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (opens in a new tab)">Resume <span class="nav-link__external" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="main project">
+    <div class="section-nav-layout">
+      <nav class="section-nav" aria-label="Section navigation">
+        <a class="section-nav__back" href="../../index.html#portfolio"><i class="uil uil-arrow-left" aria-hidden="true"></i><span>Back</span></a>
+        <ul class="section-nav__list">
+          <li class="section-nav__item"><a class="section-nav__link" href="#background">Overview</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#research">Research</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#ideation">Ideation</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#outcome">Outcome</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#iteration">Iteration</a></li>
+          <li class="section-nav__item"><a class="section-nav__link" href="#learnings">Learnings</a></li>
+        </ul>
+      </nav>
+      <div class="section-nav-content">
+        <section class="project-hero section">
+          <div class="content-container"><div class="project-hero-copy"><h1 class="hero-title">Future Factory 2035</h1><p class="hero-subtitle">Preparing small manufacturers for 2035, with a kit they can trust and a workshop that tests it.</p></div><figure class="future-hero-media"><img src="../../assets/img/future_factory_hero.png" alt="Participants discussing Future Factory 2035 workshop materials"></figure></div>
+        </section>
+        <section class="project-intro section">
+          <div class="content-container">
+            <div class="problem-solution-row"><div class="ps-block"><p class="ps-label">Problem</p><p class="ps-text">By 2035, AI, robots, and new tools will change how things are made. Small manufacturers have less time, money, and technical staff to adopt them, and workers may worry about being replaced.</p></div><div class="ps-block"><p class="ps-label">Solution</p><p class="ps-text">A Starter Kit that helps small manufacturers adopt monitoring and automation step by step, and a 40-minute workshop where we tested it through role-play.</p></div></div>
+            <div class="project-meta project-meta--details"><div class="meta-item"><div class="meta-label">Project Type</div><ul class="meta-list"><li>Futures Design</li><li>Co-design</li><li>Facilitation</li></ul></div><div class="meta-item"><div class="meta-label">Team</div><div class="meta-value">3 Graduate Students</div></div><div class="meta-item"><div class="meta-label">My Role</div><ul class="meta-list"><li>Secondary facilitator</li><li>Documentation lead</li></ul></div></div>
+          </div>
+        </section>
+        <section class="project-section project-section--context section-nav-target" id="background"><div class="content-container"><p class="project-section__eyebrow">My contribution</p><h2 class="section-icon-title project-section__title">What I contributed</h2><div class="project-section__body"><p>I designed and printed the poster, company profiles, and transformation cards; documented the session; and supported participants throughout the workshop.</p></div></div></section>
+        <section class="project-section project-section--context section-nav-target" id="research"><div class="content-container"><p class="project-section__eyebrow">Research</p><h2 class="section-icon-title project-section__title">Three trends, two futures</h2><div class="project-section__body"><p>Each of us followed one trend: AI in manufacturing (mine), on-demand 3D printing and repair, and robots working alongside people. Together they led to two 2035 scenarios.</p><div class="future-scenarios"><p class="future-scenario"><span class="future-scenario__label">Desired:</span> Making becomes smarter, closer to home, and open to more people.</p><p class="future-scenario"><span class="future-scenario__label">Undesired:</span> Making gets faster and smarter, but only for a few.</p></div></div></div></section>
+        <section class="project-section project-section--context section-nav-target" id="ideation"><div class="content-container"><p class="project-section__eyebrow">Ideation</p><h2 class="section-icon-title project-section__title">A kit to start small</h2><div class="project-section__body"><p>The Starter Kit gives small manufacturers a lower-cost way to start with monitoring and automation, learn as they go, and keep workers in decisions. In the workshop, groups play a small manufacturer, pick two future cards, redesign one process, and then critique the kit.</p><figure class="single-tile-figure"><div class="single-tile"><img data-future-lightbox src="../../assets/img/future_factory_starter_kit.png" alt="Starter Kit dashboard with a personalized manufacturing learning pathway" tabindex="0" role="button"></div></figure><div class="future-decision"><h3>Make the materials easier</h3><p><span class="future-decision__label future-decision__label--challenge">❗ Challenge:</span> In our practice run, participants called the cards “visually overwhelming” and said there was “too much information.” They also knew little about manufacturing.</p><p><span class="future-decision__label future-decision__label--result">✅ Result:</span> Cards now have a title, one sentence, and one question. Profiles are short, game-style character cards across three sectors: food, clothing, and furniture. The poster shows what to expect.</p><div class="future-decision-gallery"><figure><img data-future-lightbox src="../../assets/img/future_factory_before.png" alt="Earlier Future Factory visual direction" tabindex="0" role="button"><figcaption>Before</figcaption></figure><figure><img data-future-lightbox src="../../assets/img/future_factory_after.png" alt="Harvest Foods company profile card" tabindex="0" role="button"><figcaption>After</figcaption></figure></div></div></div></div></section>
+        <section class="project-section project-section--context section-nav-target" id="outcome"><div class="content-container"><p class="project-section__eyebrow">Outcome</p><h2 class="section-icon-title project-section__title">What the workshop surfaced</h2><div class="project-section__body"><div class="future-outcome-gallery" aria-label="Future Factory workshop photos"><figure><img data-future-lightbox src="../../assets/img/future_factory_workshop_1.png" alt="Participants working together at a Future Factory workshop table" tabindex="0" role="button"></figure><figure><img data-future-lightbox src="../../assets/img/future_factory_workshop_2.png" alt="Participants attending the Future Factory workshop" tabindex="0" role="button"></figure><figcaption>The workshop in action.</figcaption></div><ul class="future-outcomes"><li>People want the kit to fit their company, with company accounts, role-based suggestions, and an adaptive learning path.</li><li>AI is liked and doubted. One participant said AI was hard to trust and use without training, yet our kit also uses AI to help people understand AI.</li><li>Small owners have little time, so learning should not feel like a task.</li><li>The most urgent fix: a clearer, easier-to-read site.</li></ul><p>For our scenarios, this means “open to more people” takes more than access. Tools must fit each company’s role, time, and language.</p><figure class="single-tile-figure"><div class="single-tile"><img data-future-lightbox src="../../assets/img/future_factory_outcome.png" alt="Workshop feedback written on colorful sticky notes" tabindex="0" role="button"></div></figure></div></div></section>
+        <section class="project-section project-section--context section-nav-target" id="iteration"><div class="content-container"><p class="project-section__eyebrow">My iteration</p><h2 class="section-icon-title project-section__title">A worksheet in more than one language</h2><div class="project-section__body"><p>Built from the workshop results: Group 2 chose to fix English-only instructions that confuse workers.</p><div class="future-iteration-copy"><p><span class="future-decision__label future-decision__label--challenge">❗ Problem:</span> But our own worksheet was only in English. A worksheet about language access should not be a language barrier itself.</p></div><div class="future-iteration-grid future-iteration-grid--english" aria-label="Future Factory worksheet in English"><figure><img data-future-lightbox src="../../assets/img/future_factory_worksheet_en.png" alt="Future Factory 2035 worksheet in English" tabindex="0" role="button"><figcaption>English</figcaption></figure></div><div class="future-iteration-copy"><p><span class="future-decision__label future-decision__label--result">✅ Result:</span> I made Spanish and Chinese versions with the same layout and short, plain words.</p></div><div class="future-iteration-grid future-iteration-grid--translations" aria-label="Future Factory worksheets in Spanish and Chinese"><figure><img data-future-lightbox src="../../assets/img/future_factory_worksheet_es.jpg" alt="Future Factory 2035 worksheet in Spanish" tabindex="0" role="button"><figcaption>Spanish</figcaption></figure><figure><img data-future-lightbox src="../../assets/img/future_factory_worksheet_zh.jpg" alt="Future Factory 2035 worksheet in Chinese" tabindex="0" role="button"><figcaption>Chinese</figcaption></figure></div><div class="future-iteration-copy"><p><span class="future-scenario__label">Limits:</span> The Spanish and Chinese versions are AI-translated drafts and have not yet been reviewed by native speakers.</p><p><span class="future-scenario__label">Next:</span> Add the same languages to the cards and profiles, then test with a bilingual group.</p></div></div></div></section>
+        <section class="project-section project-section--context section-nav-target" id="learnings"><div class="content-container"><p class="project-section__eyebrow">Learnings</p><h2 class="section-icon-title project-section__title">What I learned</h2><div class="project-section__body"><ul class="future-outcomes"><li>Fit, trust, and time mattered more than features.</li><li>Co-design works when it asks for critique, not approval.</li><li>Plans change. Fewer people came than expected and some handouts did not print, so we adapted on the spot.</li></ul></div></div></section>
+      </div>
+    </div>
+  </main>
+  <div class="future-lightbox" id="futureLightbox" hidden><button class="future-lightbox__close" type="button" aria-label="Close enlarged image">×</button><img class="future-lightbox__image" src="" alt=""></div>
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    (function () {
+      const lightbox = document.getElementById('futureLightbox');
+      const image = lightbox.querySelector('.future-lightbox__image');
+      const close = lightbox.querySelector('.future-lightbox__close');
+      const triggers = Array.from(document.querySelectorAll('[data-future-lightbox]'));
+      let activeTrigger = null;
+      function closeLightbox() { lightbox.classList.remove('is-open'); lightbox.hidden = true; if (activeTrigger) activeTrigger.focus(); }
+      triggers.forEach((trigger) => {
+        function openLightbox() { activeTrigger = trigger; image.src = trigger.currentSrc || trigger.src; image.alt = trigger.alt; lightbox.hidden = false; requestAnimationFrame(() => lightbox.classList.add('is-open')); close.focus(); }
+        trigger.addEventListener('click', openLightbox);
+        trigger.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(); } });
+      });
+      close.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
+    }());
+  </script>
+</body>
+</html>
