@@ -7768,11 +7768,11 @@ html:not(.chat-js) .about-chat [data-chat-typing] { display: none; }
 }
 .home-page .chat-bubble--research { max-width: max-content; }
 .home-page .chat-bubble--reply {
-  --bubble: #ececef;
+  --bubble: #0078ff;
   align-self: flex-end;
   max-width: max-content;
   padding: 0.55em 0.95em 0.6em;
-  color: var(--title-color);
+  color: #fff;
 }
 .home-page .chat-bubble--reply::before {
   left: auto;
@@ -7871,7 +7871,7 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
 .hero-keyword__icon{display:inline-flex;align-self:center;width:1.15em;height:1.15em;flex:none}
 .hero-keyword__icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .research-find{display:none}
-.home-page :is(.chat-bubble--text,.chat-bubble--research){--bubble:#0078ff;background:#0078ff;box-shadow:none;filter:none}
+.home-page :is(.chat-bubble--text,.chat-bubble--research){--bubble:#ececef;background:#ececef;color:var(--title-color);box-shadow:none;filter:none}
 
 /* Flat iMessage surfaces, including typing indicators and voice messages. */
 .home-page .chat-bubble--typing,
@@ -7881,6 +7881,11 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
   box-shadow:none;
   filter:none;
 }
+.home-page .chat-bubble--typing {
+  --bubble:#ececef;
+  background:#ececef;
+}
+.home-page .chat-bubble--typing .chat-dot { background:rgba(34, 34, 38, 0.48); }
 .home-page .chat-bubble__gloss,
 .about-page .about-chat .chat-bubble__gloss { display:none; }
 

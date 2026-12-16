@@ -65,6 +65,25 @@
     .project-page--oct .project-section__body .figure-caption {
       margin: 8px 0 0;
     }
+    .project-page--oct .oct-inline-link {
+      color: #2457c5;
+      font-weight: 400;
+    }
+    .project-page--oct .oct-page-link {
+      color: var(--project-context-body, var(--text-color));
+      font-weight: 400;
+      text-decoration: underline;
+      text-decoration-color: #b8bdc7;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.15em;
+    }
+    .project-page--oct .oct-page-link:is(:hover, :focus-visible) {
+      color: #2457c5;
+    }
+    /* Keep the hero title visible when the reflection link targets the video. */
+    .project-page--oct #hero-video {
+      scroll-margin-top: clamp(18rem, 24vw, 27rem);
+    }
     .project-page--oct .oct-character-directions-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -107,6 +126,7 @@
       margin: var(--oct-media-space) auto;
     }
     .project-page--oct .oct-mockup-full { margin: 0; }
+    .project-page--oct .oct-concept-keyframe { margin: var(--oct-media-space) auto; }
     .project-page--oct .oct-mockup-full > img {
       display: block;
       width: 100%;
@@ -116,6 +136,100 @@
       margin: 0;
       margin-top: 8px;
       text-align: center;
+    }
+    .project-page--oct .single-tile video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: inherit;
+    }
+    .project-page--oct .oct-impact-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 2vw, 24px);
+      margin: var(--oct-media-space) auto;
+    }
+    .project-page--oct .oct-impact-stat {
+      margin: 0;
+      gap: 0.25rem;
+      min-height: clamp(6.25rem, 7vw, 7rem);
+      padding: 0.75rem 1.5rem;
+      border-radius: 16px;
+      background: #f4f4f6;
+      text-align: center;
+      display: grid;
+      place-items: center;
+    }
+    .project-page--oct .oct-impact-stat__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.125rem;
+    }
+    .project-page--oct .oct-impact-stat__content > span { display: block; }
+    .project-page--oct .oct-impact-stat__value {
+      color: var(--title-color);
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+    @media (min-width: 1024px) {
+      .project-page--oct .oct-impact-stat__value { font-weight: 600; }
+    }
+    .project-page--oct .oct-impact-stat__label {
+      color: var(--project-context-body, var(--text-color));
+      font-size: .9375rem;
+      line-height: 1.45;
+    }
+    .project-page--oct .oct-criteria-rows {
+      display: grid;
+      gap: 0.75rem;
+      margin: var(--oct-media-space) 0;
+    }
+    .project-page--oct .oct-criteria-row {
+      background: #f4f4f6;
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: minmax(12rem, .85fr) minmax(0, 1.5fr);
+      gap: clamp(1rem, 3vw, 3rem);
+      align-items: center;
+      padding: clamp(1rem, 1.8vw, 1.4rem) clamp(1.25rem, 2.5vw, 2rem);
+    }
+    .project-page--oct .oct-criteria-row__criterion {
+      color: var(--oct-ink);
+      font-weight: 700;
+    }
+    .project-page--oct .oct-criteria-row__response {
+      color: var(--oct-body);
+    }
+    .project-page--oct .oct-literature-findings {
+      display: grid;
+      gap: 0.75rem;
+      margin: var(--oct-media-space) 0;
+    }
+    .project-page--oct .oct-literature-finding {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      gap: clamp(1rem, 2vw, 1.5rem);
+      align-items: center;
+      padding: clamp(1rem, 1.8vw, 1.4rem) clamp(1.25rem, 2.5vw, 2rem);
+      border-radius: 16px;
+      background: #f4f4f6;
+      color: var(--oct-body);
+    }
+    .project-page--oct .oct-literature-finding__number {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 680px) {
+      .project-page--oct .oct-literature-finding { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .75rem; }
+    }
+    @media (max-width: 680px) {
+      .project-page--oct .oct-criteria-row { grid-template-columns: 1fr; gap: .35rem; }
     }
     .project-page--oct .oct-before-after {
       --position: 50%;
@@ -199,7 +313,6 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: repeat(2, minmax(0, 1fr));
       column-gap: 12px;
-      /* Balances the 16:9 source boards with the adjacent concept board. */
       row-gap: calc(11.213% + 4.15px);
       padding: 4px;
       aspect-ratio: 7670 / 5174;
@@ -244,10 +357,8 @@
     }
     .project-page--oct .oct-robot-views__grid {
       display: grid;
-      /* Keep the full height of the two camera views. The first overhead
-         shot alone trims slightly at its left/right edges so the three
-         original canvases share one height within the content width. */
-      grid-template-columns: 1.6fr 1.986fr 0.902fr;
+      /* Size columns to the visible image bounds so camera views share a height. */
+      grid-template-columns: 1.6fr 2.782fr 1.201fr;
       align-items: start;
       gap: clamp(12px, 2vw, 24px);
     }
@@ -259,9 +370,8 @@
       background: #000;
     }
     .project-page--oct .oct-robot-views__item:nth-child(1) .oct-robot-views__tile { aspect-ratio: 1.6 / 1; }
-    .project-page--oct .oct-robot-views__item:nth-child(2) .oct-robot-views__tile { aspect-ratio: 1494 / 752; }
-    .project-page--oct .oct-robot-views__item:nth-child(3) .oct-robot-views__tile { aspect-ratio: 920 / 1020; }
-    .project-page--oct .oct-robot-views__tile picture { display: contents; }
+    .project-page--oct .oct-robot-views__item:nth-child(2) .oct-robot-views__tile { aspect-ratio: 1494 / 537; }
+    .project-page--oct .oct-robot-views__item:nth-child(3) .oct-robot-views__tile { aspect-ratio: 920 / 766; }
     .project-page--oct .oct-robot-views__tile img {
       display: block;
       width: 100%;
@@ -287,9 +397,10 @@
       .project-page--oct .project-meta { gap: 1.5rem; }
       .project-page--oct .oct-character-directions-grid { grid-template-columns: 1fr; }
       .project-page--oct .oct-research-publications { grid-template-columns: 1fr; }
+      .project-page--oct .oct-impact-stats { grid-template-columns: 1fr; }
       .project-page--oct .oct-robot-views__grid { grid-template-columns: 1fr; }
       .project-page--oct .oct-robot-views__item:nth-child(n) .oct-robot-views__tile { aspect-ratio: auto; background: transparent; }
-      .project-page--oct .oct-robot-views__tile img { width: 100%; height: auto; object-fit: contain; }
+      .project-page--oct .oct-robot-views__item:nth-child(n) .oct-robot-views__tile img { width: 100%; height: auto; object-fit: contain; }
     }
 
     /* Survey Results stat grid: down to 3 cards after dropping the
@@ -486,7 +597,7 @@
           <div class="oct-hero-composition">
             <div class="oct-hero-device">
               <img class="oct-hero-frame" src="../../assets/img/oct_banner-frame.png" alt="" aria-hidden="true">
-              <video class="oct-hero-screen" data-oct-hero-video loop playsinline preload="metadata" aria-label="Pediatric Eye Exam Robot interaction shown on a tablet" src="../../assets/video/oct_sam-demo%20video.mp4"></video>
+              <video class="oct-hero-screen" id="hero-video" data-oct-hero-video autoplay muted loop playsinline preload="auto" poster="../../assets/img/oct_sam-demo-poster.jpg" aria-label="Pediatric Eye Exam Robot interaction shown on a tablet" src="../../assets/video/oct_sam-demo-optimized.mp4"></video>
               <button class="oct-hero-playback" type="button" data-oct-hero-playback aria-label="Play demo video with sound">
                 <span class="oct-hero-playback__icon" aria-hidden="true"></span>
               </button>
@@ -526,8 +637,8 @@
           <div class="meta-item">
             <div class="meta-label">Team</div>
             <ul class="meta-list">
-              <li>3 Product Designers (including me)</li>
-              <li>2 Digital Fabrication Designers</li>
+              <li>3 Product Designers (including me!)</li>
+              <li>2 Fabrication Designers</li>
               <li>5 Engineers</li>
               <li>2 Medical Collaborators</li>
             </ul>
@@ -554,33 +665,46 @@
       <p class="project-section__eyebrow">Overview</p>
       <h2 class="section-icon-title project-section__title">What did I do?</h2>
       <div class="project-section__body">
-        <p>As one of three product designers, I helped build and test Sam, a character-led system that keeps children calm and cooperative through a scan that restarts if they so much as move. I led the quantitative analysis across a 30-caregiver evaluation that prioritized it as the strongest direction.</p>
-        <ul><li><strong>70%</strong> preferred character-guided interaction over the traditional exam</li><li><strong>2</strong> ARVO/IOVS research abstracts co-authored</li></ul>
+        <p>As one of three product designers, I helped design and test a character-led experience that keeps children still for an eye scan. I proposed one of the four finalist characters and <span class="oct-inline-link">led the quantitative analysis</span> of a 30-caregiver study that identified Sam as the strongest direction.</p>
         <figure class="oct-mockup-full">
-              <div class="oct-before-after" data-oct-before-after>
-                <img class="oct-before-after__image" src="../../assets/img/oct_mockup2_before.png" alt="Before: Sam's hat and camera housing without the ranger costume">
-                <div class="oct-before-after__after"><img class="oct-before-after__image" src="../../assets/img/oct_mockup2_after.png" alt=""></div>
-                <span class="oct-before-after__line" aria-hidden="true"></span>
-                <input class="oct-before-after__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after mockup images">
-                <span class="oct-before-after__handle" aria-hidden="true"></span>
-                <span class="oct-before-after__label oct-before-after__label--before" aria-hidden="true">Before</span>
-                <span class="oct-before-after__label oct-before-after__label--after" aria-hidden="true">After</span>
-              </div>
-              <figcaption class="figure-caption">Drag to see the before and after!</figcaption>
-            </figure>
+          <div class="oct-before-after" data-oct-before-after>
+            <img class="oct-before-after__image" src="../../assets/img/oct_mockup2_before.png" alt="Before: Sam's hat and camera housing without the ranger costume">
+            <div class="oct-before-after__after"><img class="oct-before-after__image" src="../../assets/img/oct_mockup2_after.png" alt="After: Sam's hat and camera housing wrapped in a ranger costume"></div>
+            <span class="oct-before-after__line" aria-hidden="true"></span>
+            <input class="oct-before-after__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after mockup images">
+            <span class="oct-before-after__handle" aria-hidden="true"></span>
+            <span class="oct-before-after__label oct-before-after__label--before" aria-hidden="true">Before</span>
+            <span class="oct-before-after__label oct-before-after__label--after" aria-hidden="true">After</span>
+          </div>
+          <figcaption class="figure-caption">Drag to see the before and after!</figcaption>
+        </figure>
+        <section class="oct-impact-stats" aria-label="Project contribution results">
+          <article class="oct-impact-stat">
+            <div class="oct-impact-stat__content">
+              <span class="oct-impact-stat__value">70%</span>
+              <span class="oct-impact-stat__label">preferred a character-guided exam</span>
+            </div>
+          </article>
+          <article class="oct-impact-stat">
+            <div class="oct-impact-stat__content">
+              <span class="oct-impact-stat__value">2</span>
+              <span class="oct-impact-stat__label">co-authored ARVO research abstracts</span>
+            </div>
+          </article>
+        </section>
       </div></div></section>
 
     <!-- BACKGROUND -->
     <section class="project-section project-section--context section-nav-target" id="background" data-nav-group="overview">
       <div class="content-container">
-        <p class="project-section__eyebrow">Background</p>
-    <h2 class="section-icon-title project-section__title">Optical Coherence Tomography</h2>
+        <p class="project-section__eyebrow">Overview</p>
+    <h2 class="section-icon-title project-section__title">Background</h2>
     <div class="project-section__body">
-      <p><a href="https://www.aao.org/eye-health/treatments/what-is-optical-coherence-tomography" target="_blank" rel="noopener noreferrer" aria-label="Optical coherence tomography (OCT) overview from the American Academy of Ophthalmology (opens in a new tab)">Optical coherence tomography (OCT)<span class="external-link-indicator" aria-hidden="true">↗</span></a> is an eye scan that requires children to keep their eyes on a target while the scanner moves close to their face. If they look away or move, the scan may be repeated, straining the child, caregiver, and clinical team.</p>
+      <p><a href="https://www.aao.org/eye-health/treatments/what-is-optical-coherence-tomography" target="_blank" rel="noopener noreferrer" aria-label="Optical coherence tomography overview from the American Academy of Ophthalmology (opens in a new tab)">Optical Coherence Tomography (OCT)<span class="external-link-indicator" aria-hidden="true">↗</span></a> is an eye scan where a robot arm moves close to a child's face while they keep their eyes on a target. <span class="oct-inline-link">If they look away or move, the scan is repeated</span>, straining the child, caregiver, and clinical team.</p>
           <figure class="film-frame oct-robot-arm-demo">
             <div class="film-embed">
               <iframe
-                src="https://player.vimeo.com/video/1138360201?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                src="https://player.vimeo.com/video/1138360201?autoplay=1&amp;muted=1&amp;loop=1&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
                 loading="lazy"
                 frameborder="0"
                 allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
@@ -589,22 +713,6 @@
               </iframe>
             </div>
         <figcaption class="figure-caption">Pediatric OCT robot arm prototype demo</figcaption>
-          </figure>
-          <figure class="oct-robot-views">
-            <div class="oct-robot-views__grid">
-              <figure class="oct-robot-views__item">
-                <div class="oct-robot-views__tile"><picture><source media="(max-width: 680px)" srcset="../../assets/img/oct-external-view-mobile.webp"><img class="oct-lightbox-trigger" data-oct-lightbox-group="robot-views" src="../../assets/img/oct_external%20view.png" alt="The robotic OCT arm viewed from above" role="button" tabindex="0" aria-label="Open robotic arm view enlarged"></picture></div>
-                <figcaption class="oct-robot-views__caption">The robotic arm from above.</figcaption>
-              </figure>
-              <figure class="oct-robot-views__item">
-                <div class="oct-robot-views__tile"><picture><source media="(max-width: 680px)" srcset="../../assets/img/oct-pupil-view-mobile.webp"><img class="oct-lightbox-trigger" data-oct-lightbox-group="robot-views" data-lightbox-trim src="../../assets/img/oct_pupil%20view.png?v=20261104c" alt="Pupil cameras tracking each eye during an OCT scan" role="button" tabindex="0" aria-label="Open pupil camera view enlarged"></picture></div>
-                <figcaption class="oct-robot-views__caption">Pupil cameras tracking the left, right, and downward eye position.</figcaption>
-              </figure>
-              <figure class="oct-robot-views__item">
-                <div class="oct-robot-views__tile"><picture><source media="(max-width: 680px)" srcset="../../assets/img/oct-face-identification-view-mobile.webp"><img class="oct-lightbox-trigger" data-oct-lightbox-group="robot-views" data-lightbox-trim src="../../assets/img/oct_face%20identification%20view.png" alt="Resulting face detection locating the eyes from the camera feeds" role="button" tabindex="0" aria-label="Open resulting face detection enlarged"></picture></div>
-                <figcaption class="oct-robot-views__caption">Resulting face detection.</figcaption>
-              </figure>
-            </div>
           </figure>
         </div>
       </div>
@@ -616,23 +724,22 @@
         <p class="project-section__eyebrow">Research</p>
     <h2 class="section-icon-title project-section__title">Identifying the Problem</h2>
     <div class="project-section__body">
-      <p>When I joined, the engineering team had already built a robotic arm that scans from multiple angles and postures. I focused on the experience around it.</p>
-      <p>We conducted a <span class="text-mint" style="color: #2457c5; font-weight: 400;">service safari</span> at Kellogg Eye Center, walking through the full visit in pairs from the waiting room to the scan. Clinical staff walked us through each step, including what happens when a scan needs to be repeated.</p>
+      <p>We walked through a full visit at Kellogg Eye Center with <span class="oct-inline-link">clinical staff</span>, from waiting room to scan.</p>
       <figure class="two-up-figure oct-clinical-walkthrough-figure">
         <div class="two-up-grid">
           <figure class="oct-clinical-walkthrough-tile">
             <div class="oct-clinical-walkthrough-media"><img src="../../assets/img/oct_waiting%20room.png" alt="Waiting room at Kellogg Eye Center"></div>
-            <figcaption class="figure-caption"><em>The waiting area at Kellogg Eye Center, where visits often included 30–60 minute waits, longer than the scan itself.</em></figcaption>
+            <figcaption class="figure-caption">The waiting area at Kellogg Eye Center, where visits often included 30–60 minute waits, longer than the scan itself.</figcaption>
           </figure>
           <figure class="oct-clinical-walkthrough-tile">
             <div class="oct-clinical-walkthrough-media"><img src="../../assets/img/oct_clinical%20walkthrough.jpg" alt="A team member undergoing a traditional OCT scan at Kellogg Eye Center alongside clinical staff"></div>
-            <figcaption class="figure-caption"><em>A team member undergoes a traditional OCT scan alongside clinical staff.</em></figcaption>
+            <figcaption class="figure-caption">A team member undergoes a traditional OCT scan alongside clinical staff.</figcaption>
           </figure>
         </div>
       </figure>
-      <p>The walkthrough gave us an initial hypothesis about where the experience could break down.</p>
+      <p>Two problems surfaced: long waits for families, and repeated scans for clinical staff.</p>
       <figure class="single-tile-figure oct-user-needs-figure">
-        <div class="single-tile" style="width: 90%; margin: 0 auto;">
+        <div class="single-tile">
           <img src="../../assets/img/oct_user-needs_after.png" alt="Two speech bubbles, one from a child and caregiver about long waits, one from clinical staff about repeated scans, followed by the design question: how might we make the OCT experience easier for children to understand and participate in.">
         </div>
       </figure>
@@ -646,26 +753,11 @@
         <p class="project-section__eyebrow">Research</p>
         <h2 class="section-icon-title project-section__title">Secondary Research</h2>
         <div class="project-section__body">
-          <p>We ran a <span class="text-mint" style="color: #2457c5; font-weight: 400;">literature review</span> and <span class="text-mint" style="color: #2457c5; font-weight: 400;">comparative evaluation</span> of children’s media, medical preparation, and child–robot interaction to understand how an unfamiliar clinical experience could become easier to approach. We identified <span class="text-mint" style="color: #2457c5; font-weight: 400;">2 core design criteria</span>:</p>
-          <section class="research-insight-cards research-insight-cards--criteria" aria-label="Two core design criteria">
-            <div class="research-insight-cards__grid">
-              <article class="research-insight-card">
-                <figure class="research-insight-card__media">
-                  <img src="../../assets/img/oct-card%20icon%201.png" alt="">
-                </figure>
-                <h3>01 Prepare Before First Contact</h3>
-                <p>Knowing what to expect can reduce uncertainty.</p>
-                <p class="research-insight-card__implication"><span class="research-insight-card__arrow" aria-hidden="true">→</span>How? <em>Introduce the robot before the visit.</em></p>
-              </article>
-              <article class="research-insight-card">
-                <figure class="research-insight-card__media">
-                  <img src="../../assets/img/oct-card%20icon%202.png" alt="">
-                </figure>
-                <h3>02 Give Children an Active Role</h3>
-                <p>Participation can help children stay engaged during a task that requires stillness.</p>
-                <p class="research-insight-card__implication"><span class="research-insight-card__arrow" aria-hidden="true">→</span>How? <em>Give the child a mission.</em></p>
-              </article>
-            </div>
+          <p>A <span class="oct-inline-link">literature review</span> of children's media, medical preparation, and child-robot interaction found:</p>
+          <section class="oct-literature-findings" aria-label="Secondary research findings">
+            <article class="oct-literature-finding"><span class="oct-literature-finding__number">01</span><span>Stories or videos shown before a procedure reduce children's anxiety and improve cooperation</span></article>
+            <article class="oct-literature-finding"><span class="oct-literature-finding__number">02</span><span>Children fear robots because of their appearance and unpredictability</span></article>
+            <article class="oct-literature-finding"><span class="oct-literature-finding__number">03</span><span>Interactive media drive higher engagement than passive video</span></article>
           </section>
         </div>
       </div>
@@ -676,26 +768,25 @@
       <p class="project-section__eyebrow">Ideation</p>
       <h2 class="section-icon-title project-section__title">Diverging User Needs</h2>
       <div class="project-section__body">
-        <p>One persona couldn't cover this project. A 6-year-old who's never seen a machine like this and a 10-year-old who's bored five minutes in need almost opposite things from the same exam. We split our research into two tracks, one per age group, each pairing a <span class="text-mint" style="color: #2457c5; font-weight: 400;">persona</span> with a <span class="text-mint" style="color: #2457c5; font-weight: 400;">journey map</span> of their visit.</p>
+        <p>A younger child seeing the robot for the first time and an older child getting bored five minutes in need almost opposite things, so we built a <span class="oct-inline-link">persona and journey map</span> for each.</p>
         <div class="hbom-tabs oct-age-tabs"><div class="hbom-tabs__bar" role="tablist" aria-label="Age-specific user needs">
-        <button class="hbom-tabs__tab" role="tab" id="oct-age-tab-6" aria-controls="oct-age-6" aria-selected="true">Age 6</button>
-        <button class="hbom-tabs__tab" role="tab" id="oct-age-tab-10" aria-controls="oct-age-10" aria-selected="false" tabindex="-1">Age 10</button></div><div class="hbom-tabs__panel oct-age-panel is-active" role="tabpanel" id="oct-age-6" aria-labelledby="oct-age-tab-6"><figure class="two-up-figure"><div class="two-up-grid">
+        <button class="hbom-tabs__tab" role="tab" id="oct-age-tab-6" aria-controls="oct-age-6" aria-selected="true">Scared</button>
+        <button class="hbom-tabs__tab" role="tab" id="oct-age-tab-10" aria-controls="oct-age-10" aria-selected="false" tabindex="-1">Bored</button></div><div class="hbom-tabs__panel oct-age-panel is-active" role="tabpanel" id="oct-age-6" aria-labelledby="oct-age-tab-6"><figure class="two-up-figure"><div class="two-up-grid">
  <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="age-6" src="../../assets/img/oct_persona_age6.svg" alt="Age 6 persona" role="button" tabindex="0" aria-label="Open age 6 persona enlarged"></figure>
  <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="age-6" src="../../assets/img/oct_jm_age6.svg" alt="Age 6 journey map" role="button" tabindex="0" aria-label="Open age 6 journey map enlarged"></figure>
  </div><figcaption class="figure-caption">Age 6, scared. Needs support before and during the first close interaction.</figcaption></figure></div><div class="hbom-tabs__panel oct-age-panel" role="tabpanel" id="oct-age-10" aria-labelledby="oct-age-tab-10"><figure class="two-up-figure"><div class="two-up-grid">
  <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="age-10" src="../../assets/img/oct_persona_age10.svg" alt="Age 10 persona" role="button" tabindex="0" aria-label="Open age 10 persona enlarged"></figure>
  <figure class="two-up-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="age-10" src="../../assets/img/oct_jm_age10.svg" alt="Age 10 journey map" role="button" tabindex="0" aria-label="Open age 10 journey map enlarged"></figure>
  </div><figcaption class="figure-caption">Age 10, bored. Needs a reason to stay engaged once the scan begins.</figcaption></figure></div></div>
-        <p>That divergence became the brief: one character system that could hold both, starting with Sam as the first direction to develop.</p>
       </div></div></section>
 
     <!-- CHARACTER DIRECTIONS -->
     <section class="project-section project-section--context">
       <div class="content-container">
         <p class="project-section__eyebrow">Ideation</p>
-        <h2 class="section-icon-title project-section__title">Character Directions</h2>
+        <h2 class="section-icon-title project-section__title">Designing Within Constraints</h2>
         <div class="project-section__body">
-          <p>We developed 10 character concepts. I proposed Optic, one of the four that advanced, narrowed through <span class="text-mint" style="color: #2457c5; font-weight: 400;">team review</span> against comfort, engagement, and feasibility with robotics, digital fabrication, and clinical collaborators. Materials couldn't add weight to the robot's joints, and surfaces had to withstand repeated cleaning.</p>
+          <p>We developed 10 concepts and narrowed them to four by team vote, including <span class="oct-inline-link">engineers and clinical collaborators</span>. Their input set real constraints: no added weight on the robot's joints, and surfaces that withstand repeated cleaning. I proposed Optic and wrote its board.</p>
           <figure class="oct-character-directions-figure">
             <div class="oct-character-directions-grid">
               <figure class="oct-character-directions-panel">
@@ -713,25 +804,14 @@
               </figure>
             </div>
           </figure>
-          <p>The four concepts became the <span class="text-mint" style="color: #2457c5; font-weight: 400;">character boards</span> used in the caregiver study. I wrote Optic's content, with teammates illustrated.</p>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- PRE-EXPOSURE PROTOTYPES -->
-    <section class="project-section project-section--context">
-      <div class="content-container">
-        <p class="project-section__eyebrow">Ideation</p>
-        <h2 class="section-icon-title project-section__title">Pre-Exposure Videos</h2>
-        <div class="project-section__body">
-          <p>To test the four directions with caregivers, we turned each character board into a <span class="text-mint" style="color: #2457c5; font-weight: 400;">low-fidelity pre-exposure video</span>, filmed with 3D-printed robot forms and simple props. I <span class="text-mint" style="color: #2457c5; font-weight: 400;">storyboarded</span> Sam's interaction with a child, and the team reused it as the shared template for the other three.</p>
+          <p>We then turned each board into a low-fidelity pre-exposure video to test with caregivers. I storyboarded Sam's, which became the template for all four.</p>
           <figure class="single-tile-figure">
             <div class="single-tile"><img src="../../assets/img/oct_storyboard.png" alt="Sam the Ranger pre-exposure video storyboard"></div>
             <figcaption class="figure-caption">Sam's storyboard, used as the shared template for all four pre-exposure videos.</figcaption>
           </figure>
         </div>
       </div>
+
     </section>
 
     <!-- USER SURVEYS -->
@@ -740,27 +820,24 @@
         <p class="project-section__eyebrow">Outcome</p>
         <h2 class="section-icon-title project-section__title">Impact</h2>
         <div class="project-section__body">
-          <p>We conducted a <span class="text-mint" style="color: #2457c5; font-weight: 400;">mixed-method caregiver evaluation</span> with 30 caregivers, combining quantitative ratings, qualitative feedback, and <span class="text-mint" style="color: #2457c5; font-weight: 400;">pairwise comparisons</span>. Each participant reviewed two randomly assigned character videos. I led the quantitative analysis, applying the <a style="font-weight: 400; text-decoration: underline; text-underline-offset: 0.15em;" href="https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model" target="_blank" rel="noopener noreferrer" aria-label="Bradley–Terry model (opens in a new tab)">Bradley–Terry model<span class="external-link-indicator" aria-hidden="true">↗</span></a> to estimate preference across matchups.</p>
-          <p>After analyzing 1,200+ responses, we discovered that:</p>
-          <section class="research-insight-cards" aria-label="Caregiver survey findings">
-            <div class="research-insight-cards__grid">
-              <article class="research-insight-card research-stat-card">
-                <p class="research-stat-card__value">70%</p>
-                <p>Preferred character-guided interaction over the traditional exam.</p>
-              </article>
-              <article class="research-insight-card research-stat-card">
-                <p class="research-stat-card__value">80%</p>
-                <p>Rated Sam very or extremely effective at engaging children.</p>
-              </article>
-              <article class="research-insight-card research-stat-card">
-                <p class="research-stat-card__value">60%+</p>
-                <p>Sam led every pairwise comparison.</p>
-              </article>
-            </div>
+          <p>We ran a <span class="oct-inline-link">mixed-method caregiver evaluation</span> with 30 caregivers, comparing four robot characters and the traditional exam. I led the analysis of <span class="oct-inline-link">1,200+ responses</span>, using a <a style="font-weight: 400; text-decoration: underline; text-underline-offset: 0.15em;" href="https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model" target="_blank" rel="noopener noreferrer" aria-label="Bradley–Terry model (opens in a new tab)">Bradley-Terry model<span class="external-link-indicator" aria-hidden="true">↗</span></a> to estimate preference across <span class="oct-inline-link">pairwise comparisons</span>.</p>
+          <section class="oct-impact-stats" aria-label="Caregiver evaluation results">
+            <article class="oct-impact-stat">
+              <div class="oct-impact-stat__content">
+                <span class="oct-impact-stat__value">Sam</span>
+                <span class="oct-impact-stat__label">most preferred of 4 characters</span>
+              </div>
+            </article>
+            <article class="oct-impact-stat">
+              <div class="oct-impact-stat__content">
+                <span class="oct-impact-stat__value">80%</span>
+                <span class="oct-impact-stat__label">rated Sam's story engaging</span>
+              </div>
+            </article>
           </section>
-          <p>Caregivers also pointed to specific features, music, verbal communication, animal noises, and soft textures, as what made a character feel effective.</p>
           <figure class="single-tile-figure">
-            <div class="single-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="character-comparison" src="../../assets/img/oct-character-comparison-3200.webp" srcset="../../assets/img/oct-character-comparison-1600.webp 1600w, ../../assets/img/oct-character-comparison-3200.webp 3200w, ../../assets/img/oct-character-comparison-4800.webp 4800w" sizes="(min-width: 1441px) 65vw, (min-width: 1025px) 61vw, 96vw" width="23704" height="6556" decoding="async" alt="Comparison of the four pediatric OCT character directions" role="button" tabindex="0" aria-label="Open comparison of the four pediatric OCT character directions enlarged"></div>
+            <div class="single-tile"><img class="oct-lightbox-trigger" data-oct-lightbox-group="character-comparison" src="../../assets/img/oct-character-comparison-new-3200.webp" srcset="../../assets/img/oct-character-comparison-new-1600.webp 1600w, ../../assets/img/oct-character-comparison-new-3200.webp 3200w" sizes="(min-width: 1025px) 61vw, 96vw" width="3200" height="997" decoding="async" alt="Comparison of the four pediatric OCT character directions" role="button" tabindex="0" aria-label="Open comparison of the four pediatric OCT character directions enlarged"></div>
+            <figcaption class="figure-caption">Sam was preferred over Optic (62%), Cheeze (68%), and A-Eye (76%).</figcaption>
           </figure>
         </div>
       </div>
@@ -772,15 +849,15 @@
         <p class="project-section__eyebrow">Outcome</p>
         <h2 class="section-icon-title project-section__title">Publications</h2>
         <div class="project-section__body">
-          <p>I co-authored two <a style="font-weight: 400; text-decoration: underline; text-underline-offset: 0.15em;" href="https://www.arvo.org/" target="_blank" rel="noopener noreferrer" aria-label="Association for Research in Vision and Ophthalmology (ARVO) (opens in a new tab)">Association for Research in Vision and Ophthalmology (ARVO)<span class="external-link-indicator" aria-hidden="true">↗</span></a> 2026 conference abstracts published in <em>Investigative Ophthalmology &amp; Visual Science</em>. Covering the robotic character prototype and caregiver perspectives on pediatric OCT characters, I led the quantitative analysis sections.</p>
+          <p>I co-authored two <a style="font-weight: 400; text-decoration: underline; text-underline-offset: 0.15em;" href="https://www.arvo.org/" target="_blank" rel="noopener noreferrer" aria-label="Association for Research in Vision and Ophthalmology (ARVO) (opens in a new tab)">ARVO<span class="external-link-indicator" aria-hidden="true">↗</span></a> 2026 conference abstracts published in <em>Investigative Ophthalmology &amp; Visual Science</em>, and led the quantitative analysis sections.</p>
           <div class="oct-research-publications">
             <figure class="oct-research-publication">
-              <a class="oct-research-publication__link" href="https://iovs.arvojournals.org/article.aspx?articleid=2813626" target="_blank" rel="noopener noreferrer" aria-label="Robotic character prototype (opens in a new tab)">Robotic character prototype<span class="external-link-indicator" aria-hidden="true">↗</span></a>
               <img class="oct-research-publication__image" src="../../assets/img/oct_research%20prototype.png" alt="Research abstract for the robotic character prototype">
+              <a class="oct-research-publication__link" href="https://iovs.arvojournals.org/article.aspx?articleid=2813626" target="_blank" rel="noopener noreferrer" aria-label="Robotic character prototype (opens in a new tab)">Robotic character prototype<span class="external-link-indicator" aria-hidden="true">↗</span></a>
             </figure>
             <figure class="oct-research-publication">
-              <a class="oct-research-publication__link" href="https://iovs.arvojournals.org/article.aspx?articleid=2813627" target="_blank" rel="noopener noreferrer" aria-label="Caregiver perspectives (opens in a new tab)">Caregiver perspectives<span class="external-link-indicator" aria-hidden="true">↗</span></a>
               <img class="oct-research-publication__image" src="../../assets/img/oct_research%20caregiver.png" alt="Research abstract for caregiver perspectives">
+              <a class="oct-research-publication__link" href="https://iovs.arvojournals.org/article.aspx?articleid=2813627" target="_blank" rel="noopener noreferrer" aria-label="Caregiver perspectives (opens in a new tab)">Caregiver perspectives<span class="external-link-indicator" aria-hidden="true">↗</span></a>
             </figure>
           </div>
         </div>
@@ -793,22 +870,18 @@
         <p class="project-section__eyebrow">Reflection</p>
         <h2 class="section-icon-title project-section__title">Future Exploration - AI</h2>
         <div class="project-section__body">
-          <p>I wanted to further explore how to make an idea evolve from a character concept into a scalable interaction system.</p>
-          <div class="oct-mockup-stack">
-            <figure class="oct-mockup-full">
-              <img src="../../assets/img/oct_mockup1.png" alt="Sam the Ranger facing a seated patient">
-              <figcaption class="figure-caption">Sam the Ranger faces a seated patient.</figcaption>
-            </figure>
-
-          </div>
-          <p>I mapped the storyboard into a <span class="text-mint" style="color: #2457c5; font-weight: 400;">service blueprint</span> for a broader experience easier to review and extend to future character directions.</p>
+          <p>To see how Sam could scale into a full interaction system, I mapped the storyboard into a <span class="oct-inline-link">service blueprint</span>.</p>
           <figure class="single-tile-figure oct-iteration-blueprint">
             <div class="single-tile">
               <img class="oct-lightbox-trigger" data-oct-lightbox-group="service-blueprint" src="../../assets/img/oct_spec.png" alt="Sam the Ranger service blueprint: journey phases (Pre-Exposure, First Contact, Calibration, The Game, Success &amp; Goodbye) mapped across child actions, Sam's front-stage dialogue, and the system's back-stage mechanism for each phase." role="button" tabindex="0" aria-label="Open Sam the Ranger service blueprint enlarged">
             </div>
             <figcaption class="figure-caption">Sam the Ranger service blueprint, exported from Figma</figcaption>
           </figure>
-          <p>I was curious on how I can use generative AI as a tool for <span class="text-mint" style="color: #2457c5; font-weight: 400;">rapid prototyping</span> in a field where physical iteration is slow. I prompted a <span class="text-mint" style="color: #2457c5; font-weight: 400;">concept film</span> to visualize the interaction before committing to another physical build. Using <span class="text-mint" style="color: #2457c5; font-weight: 400;">Higgsfield</span>, I generated keyframe images of the robot in the clinic environment, converted them into short video clips, and edited the sequence in Canva.</p>
+          <p>Then I prototyped the interaction as a <a class="oct-page-link" href="#hero-video">concept film<span class="external-link-indicator" aria-hidden="true">↗</span></a> with Higgsfield before committing to another physical build.</p>
+          <figure class="oct-mockup-full oct-concept-keyframe">
+            <img src="../../assets/img/oct_mockup1.png" alt="Sam the Ranger facing a seated patient">
+            <figcaption class="figure-caption">AI-generated concept mockup</figcaption>
+          </figure>
         </div>
       </div>
     </section>
