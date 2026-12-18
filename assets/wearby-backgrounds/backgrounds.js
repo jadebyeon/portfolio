@@ -20,5 +20,5 @@ function render(){const progress=Math.max(0,Math.min(1,(time-1100)/1000)),advanc
  card.style.zIndex=z;card.style.transform=`translate(${pose.x}px,${pose.y}px) rotate(${pose.r}deg) scale(${pose.s})`;card.style.opacity='1';
  });
 }
-function label(){button.firstElementChild.textContent=paused?'▷':'Ⅱ';button.setAttribute('aria-label',paused?'Play animation':'Pause animation');button.setAttribute('aria-pressed',String(paused))}button.onclick=()=>{paused=!paused;label()};reduced.addEventListener('change',()=>{paused=reduced.matches;label()});new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(document.querySelector('main'));
+function label(){button.classList.toggle('is-paused',paused);button.setAttribute('aria-label',paused?'Play animation':'Pause animation');button.setAttribute('aria-pressed',String(paused))}button.onclick=()=>{paused=!paused;label()};reduced.addEventListener('change',()=>{paused=reduced.matches;label()});new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(document.querySelector('main'));
 function frame(now){const delta=Math.min(50,now-(last||now));last=now;if(!paused&&visible&&!document.hidden){time+=delta;if(time>=2100){index=(index+1)%4;time=0}render()}}render();label();window.wearbyMotion(frame,()=>!paused);

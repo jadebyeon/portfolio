@@ -7876,8 +7876,9 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
 /* Flat iMessage surfaces, including typing indicators and voice messages. */
 .home-page .chat-bubble--typing,
 .about-page .about-chat .chat-bubble {
-  --bubble:#0078ff;
-  background:#0078ff;
+  --bubble:#ececef;
+  background:#ececef;
+  color:var(--title-color);
   box-shadow:none;
   filter:none;
 }
@@ -7888,6 +7889,10 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
 .home-page .chat-bubble--typing .chat-dot { background:rgba(34, 34, 38, 0.48); }
 .home-page .chat-bubble__gloss,
 .about-page .about-chat .chat-bubble__gloss { display:none; }
+.about-page .about-chat .chat-dot,
+.about-page .about-chat .voice-wave span { background:rgba(34, 34, 38, 0.48); }
+.about-page .about-chat .voice-time { color:rgba(34, 34, 38, 0.62); }
+.about-page .about-chat .chat-bubble .voice-caption { color:rgba(34, 34, 38, 0.56); }
 
 /* A smaller visible disc without shrinking the voice memo's hit area. */
 .about-page .voice-play { background:transparent;isolation:isolate; }
@@ -7904,7 +7909,12 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
 .ootd-screen-motion__screen{position:absolute;inset:2.2% 5.1%;overflow:hidden;border-radius:14% / 6.5%;background:#f5f0e8}
 .ootd-screen-motion__screen img{position:absolute;display:block;left:-3.75%;top:-1%;width:107.5%!important;height:103.5%!important;max-width:none!important;object-fit:fill;border-radius:0}
 .ootd-screen-motion__group .ootd-screen-motion__frame{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain;z-index:2;pointer-events:none}
-.ootd-screen-motion__toggle{position:absolute;left:20px;bottom:16px;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;padding:0;background:#e3e1dd;color:#55514e;font:15px/1 sans-serif;cursor:pointer}
+.ootd-screen-motion__toggle{position:absolute;left:20px;bottom:16px;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;padding:0;background:#e3e1dd;color:#55514e;cursor:pointer}
+.ootd-screen-motion__toggle-icon{display:block;width:18px;height:18px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ootd-screen-motion__play{display:none;transform:translateX(1.5px);transform-origin:center}
+.ootd-screen-motion__pause{display:block}
+.ootd-screen-motion__toggle.is-paused .ootd-screen-motion__play{display:block}
+.ootd-screen-motion__toggle.is-paused .ootd-screen-motion__pause{display:none}
 .ootd-screen-motion__toggle:hover{background:#d8d5d0}
 .ootd-screen-motion__toggle:focus-visible{outline:2px solid #55514e;outline-offset:4px}
 @media(max-width:650px){.ootd-screen-motion{--screen-height:330px;padding-top:24px}}

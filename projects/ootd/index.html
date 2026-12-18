@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261202-hero-rhythm" />
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261216-wearby-controls-2" />
   <link rel="icon" type="image/png" href="../../assets/img/favicon.png?v=2" />
   <title>Wearby: OOTD Diary Companion</title>
   <meta name="description" content="Wearby, a playful OOTD diary companion for daily reflection, designed and built by Jade Byeon." />
@@ -41,6 +41,9 @@
     .project-page--ootd .research-insight-cards--criteria .research-insight-card__media { margin-bottom: 0.5rem; }
     .project-page--ootd .research-insight-cards--criteria .research-insight-card__implication { margin-top: 0.625rem !important; padding-top: 0.5rem; }
     .project-page--ootd .research-insight-cards--criteria .research-insight-cards__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-page--ootd .ootd-literature-findings { display: grid; gap: 0.75rem; margin: var(--block-gap) 0; }
+    .project-page--ootd .ootd-literature-finding { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); align-items: center; padding: clamp(1rem, 1.8vw, 1.4rem) clamp(1.25rem, 2.5vw, 2rem); border-radius: 16px; background: #f4f4f6; color: var(--ootd-body); }
+    .project-page--ootd .ootd-literature-finding__number { font-family: inherit; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
     .project-page--ootd .ootd-decision-tabs .hbom-tabs__panel { margin-top: 1.5rem; }
     .project-page--ootd .ootd-decision-tabs .hbom-tabs__bar { margin-top: 0.5rem; box-shadow: 0 0.5rem 1.5rem rgba(36, 35, 41, 0.07); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
     .project-page--ootd .ootd-decision-tabs .hbom-tabs__bar::-webkit-scrollbar { display: none; }
@@ -59,7 +62,7 @@
     .ootd-character-pair img { display: block; width: 100%; height: auto; border-radius: 16px; }
     .ootd-character-pair__caption { margin: 0.5rem 0 0; color: var(--text-color-light); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-align: center; text-transform: uppercase; }
     .ootd-character-pair__arrow { color: var(--ootd-accent); font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 700; line-height: 1; }
-    .project-page--ootd .project-section__body > figure.ootd-ai-figure { width: 80%; }
+    .project-page--ootd .project-section__body > figure.ootd-ai-figure { width: 100%; }
     .ootd-ai-figure img { display: block; width: 100%; height: auto; margin: 0; object-fit: contain; }
     .ootd-screens img { display: block; width: auto; max-width: 100%; max-height: 75vh; margin: 0 auto; }
     .project-page--ootd .ootd-reflection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
@@ -72,7 +75,7 @@
     .project-page--ootd .physical-thumb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.6vw, 1.5rem); padding: 0.5rem; overflow: visible; }
     .project-page--ootd .physical-thumb { aspect-ratio: 1 / 1; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
     .project-page--ootd :is(.ootd-lightbox-trigger, .physical-thumb):focus-visible { outline: 3px solid var(--ootd-accent); outline-offset: 4px; }
-    @media (max-width: 680px) { .project-page--ootd .problem-solution-row { grid-template-columns: 1fr; gap: 1.5rem; } .ootd-character-pair { grid-template-columns: 1fr; } .ootd-character-pair__arrow { justify-self: center; transform: rotate(90deg); } }
+    @media (max-width: 680px) { .project-page--ootd .problem-solution-row { grid-template-columns: 1fr; gap: 1.5rem; } .ootd-character-pair { grid-template-columns: 1fr; } .ootd-character-pair__arrow { justify-self: center; transform: rotate(90deg); } .project-page--ootd .ootd-literature-finding { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .75rem; } }
     @media (max-width: 760px) { .project-page--ootd .research-insight-cards--criteria .research-insight-cards__grid { grid-template-columns: 1fr; } .project-page--ootd .ootd-reflection-grid { grid-template-columns: 1fr; gap: 2rem; } }
     @media (max-width: 640px) { .project-page--ootd .physical-thumb-grid { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 1024px) { .project-page--ootd .section-nav__link.is-active { background: var(--ootd-accent); border-color: var(--ootd-accent); color: #fff; } }
@@ -104,7 +107,7 @@
       <div class="section-nav-content">
         <section class="project-hero section">
           <div class="content-container">
-            <div class="project-hero-copy"><h1 class="hero-title">Wearby</h1><p class="hero-subtitle">A playful OOTD diary companion for daily reflection.</p></div>
+            <div class="project-hero-copy"><h1 class="hero-title">Wearby</h1><p class="hero-subtitle">Dress up a character each day to check in with yourself.</p></div>
             <div class="hero-media hero-media--device hero-media--wearby">
               <img class="wearby-hero-frame" src="../../assets/img/iPhone16_frame.png" alt="" aria-hidden="true">
               <video class="wearby-hero-screen" autoplay muted loop playsinline aria-label="Wearby app walkthrough shown on an iPhone">
@@ -116,7 +119,7 @@
         <section class="project-intro section">
           <div class="content-container">
             <div class="problem-solution-row">
-              <div class="ps-block"><p class="ps-label">Problem</p><p class="ps-text">Daily reflection tools feel serious and effortful. Users who want gentle emotional check-ins have no tool that feels approachable, low-pressure, or fun.</p></div>
+              <div class="ps-block"><p class="ps-label">Problem</p><p class="ps-text">Journaling feels like homework. A blank page gives you nothing to respond to.</p></div>
               <div class="ps-block"><p class="ps-label">Solution</p><p class="ps-text">A companion app where dressing up a character named Ear becomes a daily ritual, turning reflection into play.</p></div>
             </div>
             <div class="project-meta project-meta--details">
@@ -128,33 +131,26 @@
           </div>
         </section>
         <section class="project-section project-section--context section-nav-target" id="background">
-          <div class="content-container"><p class="project-section__eyebrow">Background</p><h2 class="section-icon-title project-section__title">Personal Motivation</h2><div class="project-section__body"><p>This started as a personal project. I wanted a low-pressure alternative to journaling, something with more to respond to than a blank page. I designed and built Wearby solo.</p><figure class="single-tile-figure"><div class="single-tile"><img src="../../assets/img/ootd_user-needs.png" alt="Wearby's user needs and opportunity framing for a low-pressure daily reflection companion"></div></figure></div></div>
+          <div class="content-container"><p class="project-section__eyebrow">Background</p><h2 class="section-icon-title project-section__title">Personal Motivation</h2><div class="project-section__body"><p>This started as a personal project after I quit journaling in three days.</p><figure class="single-tile-figure"><div class="single-tile"><img src="../../assets/img/ootd_user-needs.png" alt="Wearby's user needs and opportunity framing for a low-pressure daily reflection companion"></div></figure></div></div>
         </section>
         <section class="project-section project-section--context section-nav-target" id="research">
           <div class="content-container">
-            <p class="project-section__eyebrow">Research</p><h2 class="section-icon-title project-section__title">Secondary Research</h2>
+            <p class="project-section__eyebrow">Research</p><h2 class="section-icon-title project-section__title">Research and Character Testing</h2>
             <div class="project-section__body">
-              <p>I reviewed published research on play and stress before making any design decisions:</p>
-              <div class="research-insight-cards research-insight-cards--criteria" aria-label="Research findings"><div class="research-insight-cards__grid">
-                <article class="research-insight-card"><figure class="research-insight-card__media"><img src="../../assets/img/ootd_card%20icon%201.png" alt=""></figure><h3>01 Lower Daily Pressure</h3><p>Play is associated with lower cortisol and helps buffer daily pressure.</p><p class="research-insight-card__implication"><em>American Academy of Pediatrics</em></p></article>
-                <article class="research-insight-card"><figure class="research-insight-card__media"><img src="../../assets/img/ootd_card%20icon%202.png" alt=""></figure><h3>02 Positive Emotion</h3><p>Adult playfulness supports positive emotion and resilience.</p><p class="research-insight-card__implication"><em>Frontiers in Psychology, 2022</em></p></article>
-                <article class="research-insight-card"><figure class="research-insight-card__media"><img src="../../assets/img/ootd_card%20icon%203.png" alt=""></figure><h3>03 Stress Relief</h3><p>Playful reframing of everyday routines promotes positive affect and stress relief.</p><p class="research-insight-card__implication"><em>Proyer et al., PMC</em></p></article>
-              </div></div>
+              <p>Published research on play and stress showed:</p>
+              <section class="ootd-literature-findings" aria-label="Secondary research findings">
+                <article class="ootd-literature-finding"><span class="ootd-literature-finding__number">01</span><span>Play lowers cortisol and buffers daily pressure</span></article>
+                <article class="ootd-literature-finding"><span class="ootd-literature-finding__number">02</span><span>Adult playfulness supports positive emotion and resilience</span></article>
+                <article class="ootd-literature-finding"><span class="ootd-literature-finding__number">03</span><span>Playful reframing of routines promotes stress relief</span></article>
+              </section>
+              <p>I then ran a comparative preference test with <span class="text-mint">19 participants</span> to shape Ear's personality. All candidates were non-human, so none depict a <span class="text-mint">race or ethnicity.</span></p>
+              <figure class="ootd-character-pair">
+                <div class="ootd-character-pair__item"><p class="figure-caption">Before</p><img src="../../assets/img/ootd-character-sketches.png" alt="Sketches of Friendly and Humorous directions for Ear"><p class="figure-caption">Sketches</p></div>
+                <span class="ootd-character-pair__arrow" aria-hidden="true">&rarr;</span>
+                <div class="ootd-character-pair__item"><p class="figure-caption">After</p><img src="../../assets/img/ootd-character-final.png" alt="Final illustration of Ear"><p class="figure-caption">Final Design</p></div>
+              </figure>
             </div>
           </div>
-        </section>
-        <section class="project-section project-section--context">
-          <div class="content-container"><p class="project-section__eyebrow">Research</p><h2 class="section-icon-title project-section__title">Moodboard</h2><div class="project-section__body"><p>I researched OOTD diaries, sticker books, and dress-up apps to identify a visual direction that felt playful rather than clinical. Two mood boards converged on four qualities: rounded shapes, an illustration-forward style, a calm palette, and sticker-book tactility, the foundation for every screen and physical asset that followed.</p><figure class="two-up-figure"><div class="two-up-grid"><figure class="two-up-tile"><img src="../../assets/img/ootd:board1.png" alt="Wearby inspiration board with rounded forms and calm colors"></figure><figure class="two-up-tile"><img src="../../assets/img/ootd:board2.png" alt="Wearby inspiration board with sticker-book illustrations"></figure></div><figcaption class="figure-caption">Inspiration boards for Wearby's visual direction.</figcaption></figure></div></div>
-        </section>
-        <section class="project-section project-section--context">
-          <div class="content-container"><p class="project-section__eyebrow">Research</p><h2 class="section-icon-title project-section__title">Character Testing</h2><div class="project-section__body">
-            <p>I ran a <span class="text-mint">comparative preference</span> test with 19 participants to shape Ear’s personality. They are all non-human characters so it doesn’t depict any race or ethnicity for broader <span class="text-mint">inclusion</span>.</p>
-            <figure class="ootd-character-pair">
-              <div class="ootd-character-pair__item"><p class="figure-caption">Before</p><img src="../../assets/img/ootd-character-sketches.png" alt="Sketches of Friendly and Humorous directions for Ear"><p class="figure-caption">Sketches</p></div>
-              <span class="ootd-character-pair__arrow" aria-hidden="true">&rarr;</span>
-              <div class="ootd-character-pair__item"><p class="figure-caption">After</p><img src="../../assets/img/ootd-character-final.png" alt="Final illustration of Ear"><p class="figure-caption">Final Design</p></div>
-            </figure>
-          </div></div>
         </section>
         <section class="project-section project-section--context section-nav-target" id="ideation">
           <div class="content-container"><p class="project-section__eyebrow">Ideation</p><h2 class="section-icon-title project-section__title">User Flow</h2><div class="project-section__body"><p>A playful character couldn't come at the cost of <span class="text-mint">usability.</span> I ran an accessibility audit against <span class="text-mint">WCAG AA</span> at the wireframe stage, checking contrast, tap targets, and labels, rather than retrofitting it after screens existed.</p><figure class="single-tile-figure"><div class="single-tile"><img class="ootd-lightbox-trigger" data-ootd-lightbox-group="ideation" src="../../assets/img/ootd:userflow1.png" alt="Wearby user flow diagram with WCAG accessibility annotations" role="button" tabindex="0" aria-label="Open user flow enlarged"></div><figcaption class="figure-caption">User flow with WCAG annotations.</figcaption></figure></div></div>
@@ -210,20 +206,20 @@
         <section class="project-section project-section--context section-nav-target" id="final-solution">
           <div class="content-container"><p class="project-section__eyebrow">Outcome</p><h2 class="section-icon-title project-section__title">Live App</h2><div class="project-section__body"><p>Wearby is live as a working web app that anyone can try. <a href="https://wearby-one.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Try the live app (opens in a new tab)">[Try the live app <span class="external-link-indicator" aria-hidden="true">↗</span>]</a></p><figure class="ootd-final-screens"><div class="ootd-screen-motion" aria-label="Final Wearby interface screens" data-screen-motion>
               <div class="ootd-screen-motion__viewport"><div class="ootd-screen-motion__track"><ul class="ootd-screen-motion__group"><li><img src="../../assets/img/ootd_screen_01%20Home.png" alt="Wearby Home screen" width="430" height="895" loading="lazy" decoding="async"></li><li><img src="../../assets/img/ootd_screen_02%20Dressup.png" alt="Wearby Dressup screen" width="430" height="895" loading="lazy" decoding="async"></li><li><img src="../../assets/img/ootd_screen_05%20Confirm.png" alt="Wearby Confirm screen" width="430" height="894" loading="lazy" decoding="async"></li><li><img src="../../assets/img/ootd_screen_06%20Records.png" alt="Wearby Records screen" width="430" height="895" loading="lazy" decoding="async"></li><li><img src="../../assets/img/ootd_screen_08%20Calendar.png" alt="Wearby Calendar screen" width="430" height="895" loading="lazy" decoding="async"></li><li><img src="../../assets/img/ootd_screen_09%20Insights.png" alt="Wearby Insights screen" width="430" height="895" loading="lazy" decoding="async"></li></ul></div></div>
-              <button class="ootd-screen-motion__toggle" type="button" aria-label="Pause screen animation" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+              <button class="ootd-screen-motion__toggle" type="button" aria-label="Pause screen animation" aria-pressed="false"><svg class="ootd-screen-motion__toggle-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="ootd-screen-motion__play" d="M7 4.5 14 10 7 15.5Z"></path><path class="ootd-screen-motion__pause" d="M7.25 5v10M12.75 5v10"></path></svg></button>
             </div><figcaption class="figure-caption">Final UI Screens</figcaption></figure></div></div>
         </section>
         <section class="project-section project-section--context">
-          <div class="content-container"><p class="project-section__eyebrow">Outcome</p><h2 class="section-icon-title project-section__title">Design System &amp; Components</h2><div class="project-section__body"><p>Wearby’s <span class="text-mint">component library</span> keeps the app consistent and <span class="text-mint">WCAG AA accessible</span>, with soft glass controls and expressive character states.</p><iframe class="wearby-system-embed" src="../../assets/wearby-system/index.html?v=20261130-fluid" title="Wearby animated design system" loading="lazy"></iframe><p>Clothing items are <span class="text-mint">component sets</span> with variants and <span class="text-mint">auto layout</span>, so new outfits fit in without breaking consistency. Customizable clothes and backgrounds give users more freedom of expression, which builds <span class="text-mint">emotional attachment</span> and <span class="text-mint">engagement</span>.</p><div class="wearby-component-grid">
-              <iframe class="wearby-component-embed" data-src="../../assets/wearby-closet/index.html?v=20261130-fluid" title="Wearby clothing component library: stickers dressing Ear" loading="lazy" scrolling="no"></iframe>
-              <iframe class="wearby-component-embed" data-src="../../assets/wearby-backgrounds/index.html?v=20261130-fluid" title="Wearby animated background library" loading="lazy" scrolling="no"></iframe>
+          <div class="content-container"><p class="project-section__eyebrow">Outcome</p><h2 class="section-icon-title project-section__title">Design System</h2><div class="project-section__body"><p>A component library with soft glass controls and expressive character states, built to be <span class="text-mint">WCAG AA accessible</span>.</p><iframe class="wearby-system-embed" src="../../assets/wearby-system/index.html?v=20261130-fluid" title="Wearby animated design system" loading="lazy"></iframe><p>Clothes are component sets with variants and auto layout, so new outfits fit in. Customizable clothes and backgrounds give users room to express themselves and get attached to Ear.</p><div class="wearby-component-grid">
+              <iframe class="wearby-component-embed" data-src="../../assets/wearby-closet/index.html?v=20261216-controls" title="Wearby clothing component library: stickers dressing Ear" loading="lazy" scrolling="no"></iframe>
+              <iframe class="wearby-component-embed" data-src="../../assets/wearby-backgrounds/index.html?v=20261216-controls" title="Wearby animated background library" loading="lazy" scrolling="no"></iframe>
             </div></div></div>
         </section>
         <section class="project-section project-section--context">
-          <div class="content-container"><p class="project-section__eyebrow">Outcome</p><h2 class="section-icon-title project-section__title">AI Feature</h2><div class="project-section__body"><p>A fixed closet limited how personal Ear&rsquo;s outfits could feel, so I designed Create with AI. Rather than letting the AI generate images freely, I constrained it to read a photo or description and apply it to existing clothing shapes. This achieved <span class="text-mint">brand coherence</span> while giving users real <span class="text-mint">personalization</span>. I then integrated it through an API to test it in a live build.</p><figure class="single-tile-figure ootd-ai-figure"><div class="single-tile"><img class="ootd-lightbox-trigger" data-ootd-lightbox-group="ideation" src="../../assets/img/ootd_ai.png?v=20261031" alt="AI colors on a Wearby shape: the AI generator creating clothes for Ear from a photo or description" role="button" tabindex="0" aria-label="Open AI feature enlarged"></div><figcaption class="figure-caption">AI colors on a Wearby shape</figcaption></figure></div></div>
+          <div class="content-container"><p class="project-section__eyebrow">Outcome</p><h2 class="section-icon-title project-section__title">AI Feature</h2><div class="project-section__body"><p>A fixed closet limited how personal outfits felt. Using an AI API, I let users add a photo or description and <span class="text-mint">constrained</span> the AI to Wearby's existing clothing shapes, keeping every outfit on brand.</p><figure class="single-tile-figure ootd-ai-figure"><div class="single-tile"><img class="ootd-lightbox-trigger" data-ootd-lightbox-group="ideation" src="../../assets/img/ootd_ai.png?v=20261031" alt="AI colors on a Wearby shape: the AI generator creating clothes for Ear from a photo or description" role="button" tabindex="0" aria-label="Open AI feature enlarged"></div><figcaption class="figure-caption">AI colors on a Wearby shape</figcaption></figure></div></div>
         </section>
         <section class="project-section project-section--context">
-          <div class="content-container"><p class="project-section__eyebrow">Outcome</p><h2 class="section-icon-title project-section__title">Physical Companion</h2><div class="project-section__body"><p>The digital experience extends into a pocket-sized physical diary: a sealed envelope as the first surprise, 30 daily prompt cards, and an outfit/background sticker system that mirrors the app's dress-up flow. A QR code hidden on the closing page reveals the digital companion as a second, later surprise.</p><figure class="physical-thumb-grid" aria-label="Wearby physical companion prototype">
+          <div class="content-container"><p class="project-section__eyebrow">Outcome</p><h2 class="section-icon-title project-section__title">Physical Companion (Sticker Diary)</h2><div class="project-section__body"><p>The app extends into a <span class="text-mint">pocket-sized sticker diary</span> with a sealed envelope, 30 daily prompt cards, and stickers that mirror the dress-up flow. A QR code on the closing page opens the app.</p><figure class="physical-thumb-grid" aria-label="Wearby physical companion prototype">
             <button type="button" class="physical-thumb" data-caption="A pocket-sized dress-up diary, the whole system fits in one hand." aria-label="View pocket-sized dress-up diary"><img src="../../assets/img/ootd_physical_1.png?v=20261031" alt="Pocket-sized Wearby sticker diary cover" loading="lazy"></button>
             <button type="button" class="physical-thumb" data-caption="Dress Ear, then reflect. The outfit sticker and the daily prompt share one page." aria-label="View dress-up diary page"><img src="../../assets/img/ootd_physical_2.png?v=20261031" alt="Wearby physical diary spread with an outfit sticker on Ear and a daily reflection prompt" loading="lazy"></button>
             <button type="button" class="physical-thumb" data-caption="First surprise: a sealed envelope holds the sticker set and Ear's full range of expressions." aria-label="View sealed envelope and stickers"><img src="../../assets/img/ootd_physical_3.png?v=20261031" alt="Wearby envelope with outfit stickers and Ear expression stickers" loading="lazy"></button>
@@ -291,6 +287,6 @@
   <script src="../../assets/js/main.js"></script>
   <script src="../../assets/js/reveal.js"></script>
   <script src="../../assets/js/wearby-embeds.js"></script>
-  <script src="../../assets/js/wearby-screens.js?v=20261113-screen-reference"></script>
+  <script src="../../assets/js/wearby-screens.js?v=20261216-wearby-controls"></script>
 </body>
 </html>

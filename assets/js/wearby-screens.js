@@ -65,7 +65,7 @@
       if (!running) { cancelAnimationFrame(request); request = 0; last = 0; }
       button.setAttribute('aria-pressed', String(paused));
       button.setAttribute('aria-label', paused ? 'Play screen animation' : 'Pause screen animation');
-      button.firstElementChild.textContent = paused ? '▷' : 'Ⅱ';
+      button.classList.toggle('is-paused', paused);
     }
     function measure() {
       stride = items[0].offsetWidth * 1.36;

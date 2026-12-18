@@ -3,7 +3,7 @@ function fitSystem(){document.body.style.zoom=innerWidth>878.4?String(innerWidth
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches,visible=true,tick=0,manualUntil=0;
 const pause=q('#motion');
-function syncPause(){document.body.classList.toggle('paused',paused);pause.firstElementChild.textContent=paused?'▷':'Ⅱ';pause.setAttribute('aria-label',paused?'Play animation':'Pause animation');pause.setAttribute('aria-pressed',String(paused));}
+function syncPause(){document.body.classList.toggle('paused',paused);pause.classList.toggle('is-paused',paused);pause.setAttribute('aria-label',paused?'Play animation':'Pause animation');pause.setAttribute('aria-pressed',String(paused));}
 pause.onclick=()=>{paused=!paused;syncPause()};reduced.addEventListener('change',e=>{paused=e.matches;syncPause()});syncPause();
 let navIndex=0,navAnimation=null;
 function nav(n){

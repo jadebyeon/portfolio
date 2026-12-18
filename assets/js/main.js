@@ -71,7 +71,7 @@
     button.addEventListener('click', function () {
       if (video.paused || video.ended) {
         if (video.ended) video.currentTime = 0;
-        video.muted = false;
+        video.muted = true;
         var playPromise = video.play();
         if (playPromise && playPromise.catch) playPromise.catch(function () {});
       } else {
@@ -87,6 +87,9 @@
     video.addEventListener('timeupdate', updateProgress);
     video.addEventListener('seeked', updateProgress);
     if (progress) progress.addEventListener('input', seekVideo);
+    video.muted = true;
+    var autoplayPromise = video.play();
+    if (autoplayPromise && autoplayPromise.catch) autoplayPromise.catch(function () {});
     updateButton();
     updateProgress();
   }
