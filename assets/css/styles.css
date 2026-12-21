@@ -7889,16 +7889,14 @@ body.home-page .brand__name{font-family:'Lora',serif;font-weight:600;letter-spac
 .home-page .chat-bubble--typing .chat-dot { background:rgba(34, 34, 38, 0.48); }
 .home-page .chat-bubble__gloss,
 .about-page .about-chat .chat-bubble__gloss { display:none; }
-.about-page .about-chat .chat-dot,
-.about-page .about-chat .voice-wave span { background:rgba(34, 34, 38, 0.48); }
+.about-page .about-chat .chat-dot { background:rgba(34, 34, 38, 0.48); }
+.about-page .about-chat .voice-wave span { background:#2457c5; }
 .about-page .about-chat .voice-time { color:rgba(34, 34, 38, 0.62); }
 .about-page .about-chat .chat-bubble .voice-caption { color:rgba(34, 34, 38, 0.56); }
 
-/* A smaller visible disc without shrinking the voice memo's hit area. */
-.about-page .voice-play { background:transparent;isolation:isolate; }
-.about-page .voice-play::before {
-  content:'';position:absolute;inset:.16em;border-radius:50%;background:#fff;z-index:-1;
-}
+/* Blue controls keep the voice memo readable against its grey iMessage bubble. */
+.about-page .voice-play { background:#2457c5;color:#fff;isolation:auto; }
+.about-page .voice-play::before { content:none; }
 
 /* Final UI: framed phones with a clear central focus and softer side screens. */
 .ootd-screen-motion{position:relative;width:100%;margin:var(--block-gap) 0!important;padding:24px 0 54px;border-radius:0;background:transparent;overflow:hidden;--screen-height:clamp(300px,27vw,380px)}

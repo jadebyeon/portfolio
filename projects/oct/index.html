@@ -308,6 +308,121 @@
     .project-page--oct .oct-before-after__label--before { left: 1rem; }
     .project-page--oct .oct-before-after__label--after { right: 1rem; }
     .project-page--oct .oct-before-after__range:focus-visible ~ .oct-before-after__handle { outline: 2px solid var(--mint-color); outline-offset: 3px; }
+    /* Walkthrough stays in the Overview flow, then docks only while it is
+       playing and the reader has scrolled beyond its inline position. */
+    .project-page--oct .oct-walkthrough {
+      margin: var(--oct-media-space) auto;
+    }
+    .project-page--oct .oct-walkthrough__stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+    }
+    .project-page--oct .oct-walkthrough__viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #1d1c20;
+    }
+    .project-page--oct .oct-walkthrough__video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #1d1c20;
+    }
+    .project-page--oct .oct-walkthrough__toggle,
+    .project-page--oct .oct-walkthrough__close {
+      position: absolute;
+      z-index: 1;
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+    .project-page--oct .oct-walkthrough__toggle {
+      left: 50%;
+      top: 50%;
+      display: grid;
+      width: 3.4rem;
+      height: 3.4rem;
+      place-items: center;
+      padding: 0;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      color: #2457c5;
+      box-shadow: 0 .3rem 1rem rgba(0,0,0,.18);
+      transition: transform 160ms ease, background 160ms ease, opacity 160ms ease, visibility 160ms ease;
+    }
+    .project-page--oct .oct-walkthrough__toggle:hover { transform: translate(-50%, -50%) scale(1.06); background: #fff; }
+    .project-page--oct .oct-walkthrough__toggle:focus-visible { outline: 2px solid #2457c5; outline-offset: 3px; }
+    .project-page--oct .oct-walkthrough__toggle svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+    .project-page--oct .oct-walkthrough__toggle .oct-walkthrough__pause { display: none; }
+    .project-page--oct .oct-walkthrough.is-playing .oct-walkthrough__toggle .oct-walkthrough__play { display: none; }
+    .project-page--oct .oct-walkthrough.is-playing .oct-walkthrough__toggle .oct-walkthrough__pause { display: block; }
+    .project-page--oct .oct-walkthrough.is-playing .oct-walkthrough__toggle {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .project-page--oct .oct-walkthrough.is-playing .oct-walkthrough__viewport:is(:hover, :focus-within) .oct-walkthrough__toggle {
+      opacity: 1;
+      visibility: visible;
+    }
+    .project-page--oct .oct-walkthrough__close {
+      display: none;
+      right: .55rem;
+      top: .55rem;
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(28,27,31,.78);
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .project-page--oct .oct-walkthrough__tip.footer__tip {
+      left: 50%;
+      right: auto;
+      bottom: calc(50% + 2.5rem);
+      width: max-content;
+      max-width: calc(100% - 24px);
+      white-space: normal;
+      text-align: center;
+      transform: translateX(-50%) translateY(5px) scale(.96);
+      transform-origin: center bottom;
+    }
+    .project-page--oct .oct-walkthrough__tip.footer__tip::after {
+      left: calc(50% - 6px);
+      right: auto;
+      bottom: -5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 0 0 3px 0;
+      -webkit-mask: none;
+      mask: none;
+      transform: rotate(45deg);
+    }
+    .project-page--oct .oct-walkthrough__viewport:is(:hover, :focus-within) .oct-walkthrough__tip.footer__tip {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    @media (min-width: 769px) {
+      .project-page--oct .oct-walkthrough.is-mini .oct-walkthrough__viewport {
+        position: fixed;
+        inset: auto max(12px, 1.25vw) max(12px, 1.25vw) auto;
+        z-index: 30;
+        width: min(320px, 25vw);
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        box-shadow: 0 1rem 2.4rem rgba(18,18,22,.26);
+      }
+      .project-page--oct .oct-walkthrough.is-mini .oct-walkthrough__close { display: grid; place-items: center; }
+      .project-page--oct .oct-walkthrough.is-mini .oct-walkthrough__toggle { display: none; }
+    }
+    @media (max-width: 768px) {
+      .project-page--oct .oct-walkthrough__viewport { border-radius: 12px; }
+    }
     .project-page--oct .oct-selected-directions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -691,6 +806,22 @@
             </div>
           </article>
         </section>
+        <figure class="oct-walkthrough" data-oct-walkthrough>
+          <div class="oct-walkthrough__stage">
+            <div class="oct-walkthrough__viewport">
+              <video class="oct-walkthrough__video" data-oct-walkthrough-video preload="metadata" playsinline poster="../../assets/img/oct_walkthrough-poster.jpg" aria-label="Four-minute overview of the Pediatric Eye Exam Robot project">
+                <source src="../../assets/video/oct_walkthrough.mp4" type="video/mp4">
+              </video>
+              <button class="oct-walkthrough__toggle" type="button" data-oct-walkthrough-toggle aria-label="Play video overview">
+                <svg class="oct-walkthrough__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"></path></svg>
+                <svg class="oct-walkthrough__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5c0-.83.67-1.5 1.5-1.5S9 4.67 9 5.5v13c0 .83-.67 1.5-1.5 1.5S6 19.33 6 18.5v-13Zm9 0c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v13c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5v-13Z"></path></svg>
+              </button>
+              <button class="oct-walkthrough__close" type="button" data-oct-walkthrough-close aria-label="Close video overview">×</button>
+              <span class="footer__tip oct-walkthrough__tip" aria-hidden="true">Busy? Just watch this 4:18 video walkthrough!</span>
+            </div>
+          </div>
+          <figcaption class="figure-caption">Video overview (4 min 18 sec)</figcaption>
+        </figure>
       </div></div></section>
 
     <!-- BACKGROUND -->
@@ -1019,6 +1150,78 @@
   </div>
 </footer>
 
+  <script>
+    (() => {
+      const walkthrough = document.querySelector('[data-oct-walkthrough]');
+      if (!walkthrough) return;
+
+      const video = walkthrough.querySelector('[data-oct-walkthrough-video]');
+      const toggle = walkthrough.querySelector('[data-oct-walkthrough-toggle]');
+      const close = walkthrough.querySelector('[data-oct-walkthrough-close]');
+      const desktop = window.matchMedia('(min-width: 769px)');
+      let dismissed = false;
+
+      const setDocked = (next) => {
+        if (walkthrough.classList.contains('is-mini') === next) return;
+        const viewport = walkthrough.querySelector('.oct-walkthrough__viewport');
+        viewport.getAnimations().forEach((animation) => animation.cancel());
+        const first = viewport.getBoundingClientRect();
+        walkthrough.classList.toggle('is-mini', next);
+        const last = viewport.getBoundingClientRect();
+
+        /* FLIP animation lets the same video visibly shrink into the corner
+           instead of abruptly changing from inline to fixed positioning. */
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+        const sx = first.width / last.width;
+        const sy = first.height / last.height;
+        viewport.animate([
+          { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, transformOrigin: 'top left' },
+          { transform: 'translate(0, 0) scale(1, 1)', transformOrigin: 'top left' }
+        ], { duration: 420, easing: 'cubic-bezier(.22, .8, .22, 1)' });
+      };
+
+      const updateDock = () => {
+        const hasStarted = walkthrough.classList.contains('has-started');
+        const shouldDock = !dismissed && hasStarted && !video.ended && desktop.matches && walkthrough.getBoundingClientRect().top < 88;
+        setDocked(shouldDock);
+      };
+
+      const stop = () => {
+        dismissed = true;
+        setDocked(false);
+        walkthrough.classList.remove('is-playing', 'has-started');
+        video.pause();
+      };
+
+      toggle.addEventListener('click', () => {
+        dismissed = false;
+        if (video.paused) {
+          video.controls = true;
+          video.play().catch(() => {});
+        }
+        else video.pause();
+      });
+      close.addEventListener('click', stop);
+      video.addEventListener('play', () => {
+        walkthrough.classList.add('is-playing', 'has-started');
+        toggle.setAttribute('aria-label', 'Pause video overview');
+        updateDock();
+      });
+      video.addEventListener('pause', () => {
+        walkthrough.classList.remove('is-playing');
+        toggle.setAttribute('aria-label', 'Play video overview');
+      });
+      /* A paused mini-player stays available in the corner until it is closed. */
+      video.addEventListener('ended', () => {
+        setDocked(false);
+        walkthrough.classList.remove('is-playing', 'has-started');
+      });
+      window.addEventListener('scroll', updateDock, { passive: true });
+      window.addEventListener('resize', updateDock);
+      desktop.addEventListener?.('change', updateDock);
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
   <script src="../../assets/js/main.js?v=20261218-oct-muted"></script>
   <script src="../../assets/js/reveal.js"></script>
