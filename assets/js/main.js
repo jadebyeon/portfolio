@@ -553,7 +553,9 @@
       tip.className = 'footer__tip comparison-tip';
       tip.id = 'comparisonTip-' + index;
       tip.setAttribute('role', 'tooltip');
-      tip.textContent = 'Drag to see before and after!';
+      tip.textContent = comparison.hasAttribute('data-hbom-before-after')
+        ? 'Drag to see what was delivered and future exploration!'
+        : 'Drag to see before and after!';
       comparison.appendChild(tip);
       range.setAttribute('aria-describedby', tip.id);
       function dismissHint() {
